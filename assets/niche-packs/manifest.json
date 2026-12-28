@@ -1681,6 +1681,846 @@
       "posicaoSugerida": "rodape",
       "tamanhoPx": "340x340",
       "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "alimentacao",
+      "arquivo": "assets/niche-packs/alimentacao/alimentacao-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F19A4B",
+        "secundaria": "#8FC07F",
+        "suave": "#E3B341"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "alimentacao",
+      "arquivo": "assets/niche-packs/alimentacao/alimentacao-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F19A4B",
+        "secundaria": "#8FC07F",
+        "suave": "#E3B341"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "alimentacao",
+      "arquivo": "assets/niche-packs/alimentacao/alimentacao-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D94F26",
+        "secundaria": "#3E7C3A",
+        "suave": "#B07E10"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "alimentacao",
+      "arquivo": "assets/niche-packs/alimentacao/alimentacao-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D94F26",
+        "secundaria": "#3E7C3A",
+        "suave": "#B07E10"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#7FB8EC",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#7FB8EC",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1D7ED6",
+        "secundaria": "#35C4B5",
+        "suave": "#6E7B8B"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1D7ED6",
+        "secundaria": "#35C4B5",
+        "suave": "#6E7B8B"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E08A7A",
+        "suave": "#35C4B5"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E08A7A",
+        "suave": "#35C4B5"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#8E3446",
+        "secundaria": "#B08D57",
+        "suave": "#1E6E7A"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#8E3446",
+        "secundaria": "#B08D57",
+        "suave": "#1E6E7A"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "generico",
+      "arquivo": "assets/niche-packs/generico/generico-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#E3C97A",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "generico",
+      "arquivo": "assets/niche-packs/generico/generico-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#E3C97A",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "generico",
+      "arquivo": "assets/niche-packs/generico/generico-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A6D",
+        "secundaria": "#A8842C",
+        "suave": "#4A4A42"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "generico",
+      "arquivo": "assets/niche-packs/generico/generico-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A6D",
+        "secundaria": "#A8842C",
+        "suave": "#4A4A42"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F4A9C0",
+        "secundaria": "#F5A25E",
+        "suave": "#C3AEE0"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F4A9C0",
+        "secundaria": "#F5A25E",
+        "suave": "#C3AEE0"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D97B9C",
+        "secundaria": "#E8836B",
+        "suave": "#8B6BB8"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D97B9C",
+        "secundaria": "#E8836B",
+        "suave": "#8B6BB8"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "moda",
+      "arquivo": "assets/niche-packs/moda/moda-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBD9B4",
+        "secundaria": "#D3A976",
+        "suave": "#E09A6E"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "moda",
+      "arquivo": "assets/niche-packs/moda/moda-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBD9B4",
+        "secundaria": "#D3A976",
+        "suave": "#E09A6E"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "moda",
+      "arquivo": "assets/niche-packs/moda/moda-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#C25E33"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "moda",
+      "arquivo": "assets/niche-packs/moda/moda-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#C25E33"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "presentes",
+      "arquivo": "assets/niche-packs/presentes/presentes-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F4A9C0"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "presentes",
+      "arquivo": "assets/niche-packs/presentes/presentes-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F4A9C0"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "presentes",
+      "arquivo": "assets/niche-packs/presentes/presentes-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E4653A",
+        "secundaria": "#3E9B7A",
+        "suave": "#EC6FA0"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "presentes",
+      "arquivo": "assets/niche-packs/presentes/presentes-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E4653A",
+        "secundaria": "#3E9B7A",
+        "suave": "#EC6FA0"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-faixa-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E8836B",
+        "suave": "#D9A0B2"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-detalhe-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E8836B",
+        "suave": "#D9A0B2"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-faixa.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#B57E28",
+        "secundaria": "#C25E33",
+        "suave": "#8E3446"
+      },
+      "tipo": "faixa",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x150",
+      "descricao": "Faixa horizontal padronizada do nicho; usar na faixa inferior do cartaz."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-detalhe.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#B57E28",
+        "secundaria": "#C25E33",
+        "suave": "#8E3446"
+      },
+      "tipo": "detalhe",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "360x360",
+      "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
     }
   ]
 }

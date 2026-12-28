@@ -41,7 +41,7 @@ sessão** apaga o estado. Não há envio para servidores.
 ./index.html        interface (formulário + prévia)
 ./styles.css        estilos do painel e da prévia
 ./js/pix-emv.js     payload EMV/BRCode Pix + CRC16-CCITT + validações/máscaras
-./js/presets.js     14 nichos (7 paletas nos originais, 6 nos novos; 92 no total)
+./js/presets.js     14 nichos × 7 paletas cada (98 no total)
 ./js/render.js      desenho do cartaz em <canvas>, modelos de QR e exportação PNG
 ./js/app.js         estado em memória, validação, packs, upload e download
 ./vendor/           qrcode-generator (MIT, Kazuhiko Arase, via cdnjs 1.4.4)
@@ -84,7 +84,7 @@ desenhos próprios em Canvas.
 
 ## Presets e modelos de QR
 
-- **14 nichos, 92 paletas no total:** Trancista, Barbearia, Manicure,
+- **14 nichos, 98 paletas no total (7 por nicho):** Trancista, Barbearia, Manicure,
   Assistência Técnica, Moda, Presentes, Alimentação, Genérico Elegante e
   os novos **Ambulante/Comércio de Rua, Motoboy/Entregas, Farmácia/Drogaria,
   Mercadinho/Mercearia, Salão/Cabeleireiro e Açougue/Conveniência** —
@@ -93,19 +93,21 @@ desenhos próprios em Canvas.
   com **Aleatória dentro do nicho** e **Customizada** (cores suas,
   ornamento do tema). O botão **Sortear composição** combina nicho +
   paleta + painel + modelo de QR de uma vez.
-- **6 painéis/molduras do cartaz** (independentes do QR): Clássico, Faixa
-  Superior Forte, Cartão Duplo, Moldura Minimalista, Selo Lateral e
-  Editorial com Borda.
-- **14 modelos de apresentação do QR:** Clássico com Margem; Cantos
+- **12 painéis/molduras do cartaz** (independentes do QR): Editorial
+  Clássico, Faixa Superior Forte, Borda Dupla Dourada, Cartão Duplo/Dividido,
+  Selo Lateral, Moldura Minimalista, Bloco Assinatura, Cantoneira Geométrica,
+  Topo em Arco/Onda, Moldura Poster/Tag (+ Clássico e Editorial com Borda).
+- **17 modelos de apresentação do QR:** Clássico com Margem; Cantos
   Arredondados + Selo; Moldura Dupla/Editorial; Card Flutuante com Sombra;
   Faixa Lateral/Assinatura; Borda Fina; Faixa Assimétrica; Editorial Suave;
-  Card com Selo no Canto; **Cantos Marcados; Card Branco Limpo; Borda
-  Dupla; Badge no Topo; Moldura Suave**. A moldura nunca invade a quiet
+  Card com Selo no Canto; Cantos Marcados; Card Branco Limpo; Borda Dupla;
+  Badge no Topo; Moldura Suave; **Cantos Finos; Selo Redondo no Rodapé;
+  Faixa Inferior Assinatura**. A moldura nunca invade a quiet
   zone, os módulos continuam pretos e quadrados, e o upload é encaixado
   sem distorcer a proporção (validado: mesmos módulos em todos os modelos
   e QR decodificado).
-- **Packs decorativos coloridos** (`./assets/niche-packs/<nicho>/`, 8 PNGs
-  transparentes por nicho × 14 nichos = 112 arquivos — motivo, cantoneira, divisória e selo em 2
+- **Packs decorativos coloridos** (`./assets/niche-packs/<nicho>/`, 12 PNGs
+  transparentes por nicho × 14 nichos = 168 arquivos — motivo, cantoneira, divisória, selo, faixa e detalhe em 2
   variantes de cor: **principal** para fundos claros e **alternativa**
   para fundos escuros; gerados por código e registrados em
   `manifest.json` com `variante`, `cores`, `fundoRecomendado` e posição

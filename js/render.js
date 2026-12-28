@@ -177,16 +177,25 @@
     { id: 'card-branco-limpo', label: 'Card Branco Limpo' },
     { id: 'borda-dupla', label: 'Borda Dupla' },
     { id: 'badge-topo', label: 'Badge no Topo' },
-    { id: 'moldura-suave', label: 'Moldura Suave' }
+    { id: 'moldura-suave', label: 'Moldura Suave' },
+    { id: 'cantos-finos', label: 'Cantos Finos (sem card)' },
+    { id: 'selo-redondo', label: 'Selo Redondo no Rodapé' },
+    { id: 'faixa-inferior', label: 'Faixa Inferior Assinatura' }
   ];
 
   /* Painel/moldura do cartaz inteiro (independente do modelo do QR). */
   var PANEL_STYLES = [
     { id: 'classico', label: 'Clássico (sem borda extra)' },
+    { id: 'editorial-classico', label: 'Editorial Clássico' },
     { id: 'faixa-superior', label: 'Faixa Superior Forte' },
-    { id: 'cartao-duplo', label: 'Cartão Duplo' },
-    { id: 'moldura-minimalista', label: 'Moldura Minimalista' },
+    { id: 'borda-dupla-dourada', label: 'Borda Dupla Dourada' },
+    { id: 'cartao-duplo', label: 'Cartão Duplo / Dividido' },
     { id: 'selo-lateral', label: 'Selo Lateral' },
+    { id: 'moldura-minimalista', label: 'Moldura Minimalista' },
+    { id: 'bloco-assinatura', label: 'Bloco Assinatura' },
+    { id: 'cantoneira-geometrica', label: 'Cantoneira Geométrica' },
+    { id: 'topo-arco-onda', label: 'Topo em Arco / Onda' },
+    { id: 'moldura-poster-tag', label: 'Moldura Poster / Tag' },
     { id: 'editorial-borda', label: 'Editorial com Borda' }
   ];
   function findPanelStyle(id) {
@@ -217,6 +226,53 @@
     } else if (s === 'editorial-borda') {
       ctx.fillStyle = theme.ink; ctx.fillRect(0, 0, 16, H);
       ctx.fillStyle = theme.accent; ctx.fillRect(26, 0, 6, H);
+    } else if (s === 'editorial-classico') {
+      ctx.strokeStyle = theme.ink; ctx.lineWidth = 3; ctx.globalAlpha = 0.75;
+      roundRectPath(ctx, 40, 40, W - 80, H - 80, 4); ctx.stroke();
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.9;
+      roundRectPath(ctx, 52, 52, W - 104, H - 104, 3); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.fillStyle = theme.accent;
+      [[40, 40], [W - 40, 40], [40, H - 40], [W - 40, H - 40]].forEach(function (p) {
+        ctx.fillRect(p[0] - 7, p[1] - 7, 14, 14);
+      });
+    } else if (s === 'borda-dupla-dourada') {
+      ctx.strokeStyle = '#B08D57'; ctx.lineWidth = 10;
+      roundRectPath(ctx, 38, 38, W - 76, H - 76, 14); ctx.stroke();
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 3;
+      roundRectPath(ctx, 54, 54, W - 108, H - 108, 10); ctx.stroke();
+    } else if (s === 'bloco-assinatura') {
+      ctx.fillStyle = theme.ink; ctx.fillRect(0, H - 54, W, 54);
+      ctx.fillStyle = theme.accent; ctx.fillRect(0, H - 62, W, 8);
+      ctx.fillStyle = '#FFFFFF';
+      for (var bx = 90; bx < W; bx += 120) diamond(ctx, bx, H - 27, 10, '#FFFFFF', 0.9);
+    } else if (s === 'cantoneira-geometrica') {
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 10; ctx.lineCap = 'square';
+      var gi = 40, gl = 130;
+      ctx.beginPath();
+      ctx.moveTo(gi, gi + gl); ctx.lineTo(gi, gi); ctx.lineTo(gi + gl, gi);
+      ctx.moveTo(W - gi - gl, gi); ctx.lineTo(W - gi, gi); ctx.lineTo(W - gi, gi + gl);
+      ctx.moveTo(W - gi, H - gi - gl); ctx.lineTo(W - gi, H - gi); ctx.lineTo(W - gi - gl, H - gi);
+      ctx.moveTo(gi + gl, H - gi); ctx.lineTo(gi, H - gi); ctx.lineTo(gi, H - gi - gl);
+      ctx.stroke();
+      ctx.fillStyle = theme.accentSoft;
+      [[gi, gi], [W - gi, gi], [gi, H - gi], [W - gi, H - gi]].forEach(function (p) {
+        ctx.fillRect(p[0] - 8, p[1] - 8, 16, 16);
+      });
+    } else if (s === 'topo-arco-onda') {
+      ctx.fillStyle = theme.accentSoft; ctx.globalAlpha = 0.55;
+      ctx.beginPath(); ctx.ellipse(W / 2, -40, W * 0.62, 150, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.9; ctx.strokeStyle = theme.accent; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(W / 2, -40, W * 0.62, 150, 0, 0, Math.PI); ctx.stroke();
+    } else if (s === 'moldura-poster-tag') {
+      ctx.strokeStyle = theme.ink; ctx.lineWidth = 12;
+      roundRectPath(ctx, 26, 26, W - 52, H - 52, 10); ctx.stroke();
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 3;
+      roundRectPath(ctx, 44, 44, W - 88, H - 88, 8); ctx.stroke();
+      ctx.fillStyle = theme.accent;
+      roundRectPath(ctx, W / 2 - 105, 8, 210, 36, 18); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 21px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('PIX • 10×15', W / 2, 27);
     }
     ctx.restore();
   }
@@ -370,6 +426,47 @@
       roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 56); ctx.fill();
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       strokeCard(ctx, cardX + 12, cardY + 12, cardSize - 24, 48, theme.accentSoft, 10);
+      ctx.restore();
+    } else if (model === 'cantos-finos') {
+      /* Sem card: so a area branca do QR + cantos finos na cor do tema. */
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 10); ctx.fill();
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      var fi = 14, fl = 70;
+      ctx.beginPath();
+      ctx.moveTo(cardX + fi, cardY + fi + fl); ctx.lineTo(cardX + fi, cardY + fi); ctx.lineTo(cardX + fi + fl, cardY + fi);
+      ctx.moveTo(cardX + cardSize - fi - fl, cardY + fi); ctx.lineTo(cardX + cardSize - fi, cardY + fi); ctx.lineTo(cardX + cardSize - fi, cardY + fi + fl);
+      ctx.moveTo(cardX + cardSize - fi, cardY + cardSize - fi - fl); ctx.lineTo(cardX + cardSize - fi, cardY + cardSize - fi); ctx.lineTo(cardX + cardSize - fi - fl, cardY + cardSize - fi);
+      ctx.moveTo(cardX + fi + fl, cardY + cardSize - fi); ctx.lineTo(cardX + fi, cardY + cardSize - fi); ctx.lineTo(cardX + fi, cardY + cardSize - fi - fl);
+      ctx.stroke();
+      ctx.restore();
+    } else if (model === 'selo-redondo') {
+      ctx.shadowColor = 'rgba(0,0,0,0.20)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 36); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      strokeCard(ctx, cardX + 6, cardY + 6, cardSize - 12, 32, theme.accent, 7);
+      ctx.restore();
+      /* Selo redondo no canto inferior direito do card (fora da quiet zone). */
+      var rcx = cardX + cardSize, rcy = cardY + cardSize;
+      ctx.save();
+      ctx.fillStyle = theme.accent;
+      ctx.beginPath(); ctx.arc(rcx, rcy, 36, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(rcx, rcy, 27, 0, Math.PI * 2); ctx.stroke();
+      diamond(ctx, rcx, rcy, 13, '#FFFFFF', 1);
+      ctx.restore();
+    } else if (model === 'faixa-inferior') {
+      ctx.shadowColor = 'rgba(0,0,0,0.20)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 28); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      /* Faixa de assinatura na margem inferior do card (abaixo da quiet zone). */
+      ctx.fillStyle = theme.accent;
+      roundRectPath(ctx, cardX, cardY + cardSize - 28, cardSize, 28, 6); ctx.fill();
+      for (var fx = cardX + 60; fx < cardX + cardSize - 30; fx += 90) {
+        diamond(ctx, fx, cardY + cardSize - 14, 8, '#FFFFFF', 0.95);
+      }
       ctx.restore();
     } else { /* faixa-lateral */
       ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 10;
@@ -549,6 +646,10 @@
     info.any = info.divider || info.any;
     /* selo discreto no rodape, canto direito */
     info.any = drawPackLayer(ctx, pack.seal, W - SAFE - 92, H - SAFE - 92, 92, 92, 0.70) || info.any;
+    /* detalhe tematico no canto superior direito */
+    info.any = drawPackLayer(ctx, pack.detalhe, W - 234, 20, 210, 210, 0.55) || info.any;
+    /* faixa padronizada na faixa inferior (acima da borda do rodape) */
+    info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - 190, 900, 130, 0.50) || info.any;
     return info;
   }
 
