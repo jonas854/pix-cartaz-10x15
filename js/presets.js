@@ -99,7 +99,55 @@
       pal('papel-editorial', 'Papel editorial (preto & branco)', 'papel', '#F7F3EC', '#ECE5D8', '#171717', '#9A958A', '#141414', '#5A564C', '#141414', '#F7F3EC', '#4A463E', { serif: true, bankBg: '#F7F3EC', headerDivider: true }),
       pal('azul-atlantico', 'Azul Atlântico', 'grade', '#EEF4FA', '#D8E8F5', '#1565A6', '#6FA8D8', '#0B2C47', '#3E658A', '#0B2C47', '#FFFFFF', '#3E658A'),
       pal('arena-terracota', 'Arena & terracota', 'onda', '#FBF3EC', '#F3DEC9', '#B85C38', '#E09A6E', '#33200F', '#8A6248', '#33200F', '#FFFFFF', '#8A6248'),
-      pal('areia-petroleo', 'Areia & petróleo', 'onda', '#F7F3EA', '#E9EFE2', '#0E7A6D', '#B08D57', '#1E2A26', '#5F7268', '#1E2A26', '#F7F3EA', '#5F7268', { headerDivider: true }),
+      pal('areia-petroleo', 'Areia & petróleo', 'onda', '#F7F3EA', '#E9EFE2', '#0E7A6D', '#B08D57', '#1E2A26', '#5F7268', '#1E2A26', '#F7F3EA', '#5F7268', { headerDivider: true })
+    ]),
+    niche('ambulante', 'Ambulante / Comércio de Rua', 'Na rua, no ponto certo: pague com Pix', [
+      pal('feira-viva', 'Feira viva (laranja)', 'onda', '#FFF6E8', '#FFE3BE', '#E86A17', '#F5A25E', '#3A2008', '#8A5A28', '#3A2008', '#FFF3E0', '#8A5A28'),
+      pal('verde-feira', 'Verde feira', 'folhas', '#F2F8EC', '#DCEED2', '#1E7A4C', '#7BD88F', '#12301E', '#4A7A5A', '#12301E', '#EFFBEF', '#4A7A5A'),
+      pal('amarelo-barraca', 'Amarelo barraca', 'cantos', '#FFF8DC', '#F7E8AC', '#8A6D00', '#E3B341', '#33260A', '#8A6E1E', '#33260A', '#FFF8DC', '#8A6E1E', { headerDivider: true }),
+      pal('noite-rua', 'Noite de rua (escuro)', 'onda', '#1C1408', '#2E2010', '#F5A25E', '#8A5A28', '#FFF3E0', '#EBC9A0', '#E86A17', '#1C1408', '#EBC9A0', { bankBg: '#2E2010' }),
+      pal('vermelho-feira', 'Vermelho feira', 'pontos', '#FDF0EC', '#F8D9D2', '#B03A2E', '#E8836B', '#3A1410', '#8A5A50', '#B03A2E', '#FFFFFF', '#8A5A50'),
+      pal('ceu-ambulante', 'Céu & barraca', 'cantos', '#EEF6FC', '#D8EBF8', '#1565A6', '#F5A25E', '#0B2C47', '#4A7A9C', '#0B2C47', '#FFFFFF', '#4A7A9C', { headerDivider: true })
+    ]),
+    niche('motoboy', 'Motoboy / Entregas', 'Entregou? Receba na hora pelo Pix', [
+      pal('entrega-vermelha', 'Entrega vermelha', 'grade', '#FFF4EC', '#FFE0CC', '#D92B1F', '#F28C6B', '#33100A', '#8A5548', '#33100A', '#FFF0E6', '#8A5548'),
+      pal('marinho-asfalto', 'Marinho & asfalto', 'grade', '#EEF2F7', '#D3DEEB', '#1D3557', '#E86A17', '#0E1E33', '#3E5A7A', '#0E1E33', '#FFFFFF', '#3E5A7A'),
+      pal('escuro-ambar', 'Escuro & âmbar', 'grade', '#14161A', '#22262E', '#F2A007', '#8A6E28', '#F8F3E6', '#D9C9A0', '#F2A007', '#14161A', '#EBCB8A', { bankBg: '#22262E' }),
+      pal('cinza-urbano', 'Cinza urbano', 'grade', '#F4F4F2', '#E4E4DE', '#4A4A42', '#D92B1F', '#1E1E1A', '#6E6E64', '#1E1E1A', '#F4F4F2', '#6E6E64', { headerDivider: true }),
+      pal('verde-sinal', 'Verde sinal', 'pontos', '#EFF8F1', '#D8EFDE', '#1E7A4C', '#D92B1F', '#0E2C1C', '#4A7A5E', '#0E2C1C', '#EFFBEF', '#4A7A5E'),
+      pal('laranja-expressa', 'Laranja expressa', 'onda', '#FFF6EE', '#FFE3CC', '#E86A17', '#1D3557', '#33200A', '#8A6544', '#33200A', '#FFF6EE', '#8A6544')
+    ]),
+    niche('farmacia', 'Farmácia / Drogaria', 'Saúde em dia, pagamento em segundos', [
+      pal('verde-cruz', 'Verde cruz', 'cantos', '#EFFAF2', '#D8F0E0', '#0E7A4C', '#5FBF8A', '#0B3524', '#3E7A5E', '#0B3524', '#EFFAF2', '#3E7A5E', { headerDivider: true }),
+      pal('azul-drogaria', 'Azul drogaria', 'grade', '#EEF6FC', '#D8EBF8', '#1565A6', '#35C4B5', '#0B2C47', '#4A7A9C', '#0B2C47', '#FFFFFF', '#4A7A9C'),
+      pal('branco-mint', 'Branco menta', 'cantos', '#F7FCF9', '#E0F2E8', '#1E9E7A', '#5FBF8A', '#12382C', '#5A8A74', '#12382C', '#F7FCF9', '#5A8A74'),
+      pal('escuro-teal', 'Escuro teal', 'grade', '#0B2422', '#143734', '#35C4B5', '#0E7A4C', '#EAFBF8', '#A9D9D2', '#35C4B5', '#0B2422', '#8FE0D2', { bankBg: '#143734' }),
+      pal('lavanda-cuidado', 'Lavanda cuidado', 'brilhos', '#F4F1FC', '#E4DAF7', '#6C4BD8', '#35C4B5', '#241243', '#5B4A8C', '#241243', '#FFFFFF', '#5B4A8C', { serif: true }),
+      pal('menta-coral', 'Menta & coral', 'onda', '#FFF6F0', '#FFE3D6', '#0E7A6D', '#F28C6B', '#17382F', '#5F7A72', '#17382F', '#FFF6F0', '#5F7A72')
+    ]),
+    niche('mercadinho', 'Mercadinho / Mercearia', 'Tudo fresquinho, Pix rapidinho', [
+      pal('fresquinho', 'Fresquinho', 'folhas', '#F4F9F0', '#DDEED2', '#2E7D32', '#E3B341', '#17300F', '#5F7A52', '#17300F', '#F4F9F1', '#5F7A52'),
+      pal('amarelo-oferta', 'Amarelo oferta', 'cantos', '#FFFBDD', '#F7EBC0', '#8A6D00', '#E86A17', '#332A08', '#7A5E34', '#332A08', '#FFFBDD', '#7A5E34', { headerDivider: true }),
+      pal('laranja-mercado', 'Laranja mercado', 'onda', '#FFF6EE', '#FFE3CC', '#D95D0F', '#2E7D32', '#33200A', '#8A6544', '#33200A', '#FFF6EE', '#8A6544'),
+      pal('verde-escuro-mercado', 'Verde escuro', 'folhas', '#14231A', '#213828', '#7BD88F', '#E3B341', '#EFFBEF', '#B9D9BE', '#7BD88F', '#14231A', '#CDE8D2', { bankBg: '#213828' }),
+      pal('azul-gelo-mercado', 'Azul gelo', 'cantos', '#EEF6FC', '#D8EBF8', '#1565A6', '#E3B341', '#0E2C42', '#4A7A9C', '#0E2C42', '#FFFFFF', '#4A7A9C'),
+      pal('vermelho-oferta', 'Vermelho oferta', 'pontos', '#FDF0EC', '#F8DCD2', '#B03A2E', '#F5A25E', '#381511', '#8A5A50', '#381511', '#FDF0EC', '#8A5A50')
+    ]),
+    niche('salao', 'Salão / Cabeleireiro', 'Saiu linda(o), pagou com Pix', [
+      pal('preto-dourado', 'Preto & dourado', 'brilhos', '#191919', '#2B2B2B', '#D9A441', '#8A7A5A', '#F8F1E2', '#D9C9A0', '#D9A441', '#191919', '#EBCB8A', { serif: true, bankBg: '#2B2B2B' }),
+      pal('marfim-dourado', 'Marfim & dourado', 'brilhos', '#FBF8F1', '#F0E6CF', '#A8842C', '#E8836B', '#2A2110', '#7A683E', '#2A2110', '#FBF8F1', '#7A683E', { serif: true, headerDivider: true }),
+      pal('lilas-seducao', 'Lilás sedução', 'brilhos', '#F7F1FB', '#EBDFF6', '#8B6BB8', '#D97B9C', '#2E1C47', '#6E5A8C', '#2E1C47', '#FFFFFF', '#6E5A8C', { serif: true }),
+      pal('vinho-salao', 'Vinho & rosé', 'folhas', '#2A1219', '#3D1B26', '#E8A0B4', '#D9A441', '#FDEEF3', '#EFC3D2', '#E8A0B4', '#2A1219', '#EFC3D2', { bankBg: '#3D1B26' }),
+      pal('coral-chic', 'Coral chic', 'brilhos', '#FFF5EF', '#FFE0D6', '#D96A4A', '#8B6BB8', '#3A1E14', '#96604A', '#3A1E14', '#FFF5EF', '#96604A'),
+      pal('petroleo-salao', 'Petróleo & dourado', 'cantos', '#EEF4F4', '#D8EBEB', '#0E6E6A', '#D9A441', '#0B2C2A', '#4A7A72', '#0B2C2A', '#EEF4F4', '#4A7A72')
+    ]),
+    niche('acougue', 'Açougue / Conveniência', 'Corte certo, Pix na hora', [
+      pal('corte-vermelho', 'Corte vermelho', 'onda', '#FDF1EC', '#F5D9D2', '#9C2B23', '#C98A4B', '#33110D', '#8A5548', '#33110D', '#FDF1EC', '#8A5548'),
+      pal('marrom-couro', 'Marrom couro', 'folhas', '#F7EFE6', '#EADBC8', '#5D4037', '#C25E33', '#2B1A12', '#7A5C48', '#2B1A12', '#F7EFE6', '#7A5C48', { serif: true }),
+      pal('escuro-churras', 'Escuro churras', 'onda', '#1E1210', '#33201C', '#E8703A', '#A63D2A', '#FDF0E6', '#EBC9B0', '#E8703A', '#1E1210', '#F0B98A', { bankBg: '#33201C' }),
+      pal('terracota-vitrine', 'Terracota vitrine', 'cantos', '#FBF3EC', '#F3DEC9', '#B85C38', '#5D4037', '#33200F', '#8A6248', '#33200F', '#FBF3EC', '#8A6248'),
+      pal('temperos-verdes', 'Temperos verdes', 'folhas', '#F4F8EE', '#E2EFD4', '#5F7A2E', '#9C2B23', '#22300F', '#66784A', '#22300F', '#F4F8EE', '#66784A'),
+      pal('grafite-faca', 'Grafite faca', 'grade', '#F2F2F0', '#DEDEDA', '#333330', '#9C2B23', '#1E1E1A', '#66665E', '#1E1E1A', '#F2F2F0', '#66665E', { headerDivider: true })
     ])
   ];
 

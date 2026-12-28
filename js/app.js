@@ -10,6 +10,7 @@
     customColors: $('custom-colors'),
     customBg: $('custom-bg'), customBg2: $('custom-bg2'), customAccent: $('custom-accent'),
     customInk: $('custom-ink'), customPill: $('custom-pill'), qrModel: $('qr-model'),
+    panelStyle: $('panel-style'),
     packEnabled: $('pack-enabled'),
     city: $('city'), amount: $('amount'), payload: $('payload'), payloadField: $('payload-field'),
     copyBtn: $('copy-payload'), copyStatus: $('copy-status'),
@@ -91,7 +92,7 @@
     var isRandom = mode === '__random';
     var isCustom = mode === '__custom';
     els.customColors.hidden = !isCustom;
-    els.variantShuffle.hidden = !isRandom;
+    els.variantShuffle.hidden = false; /* "Sortear composicao" fica sempre visivel */
     if (isRandom) {
       var label = PRESETS.findPalette(els.niche.value, resolvedPaletteId()).label;
       els.variantNote.textContent = 'Sorteada dentro de ' + PRESETS.findNiche(els.niche.value).label + ': ' + label + '.';
@@ -135,6 +136,19 @@
     els.qrModel.value = selectedId || 'classico';
   }
 
+  function populatePanelStyles(selectedId) {
+    var styles = (window.Render && Render.PANEL_STYLES) || [
+      { id: 'classico', label: 'Clássico (sem borda extra)' }
+    ];
+    els.panelStyle.innerHTML = '';
+    styles.forEach(function (style) {
+      var opt = document.createElement('option');
+      opt.value = style.id; opt.textContent = style.label;
+      els.panelStyle.appendChild(opt);
+    });
+    els.panelStyle.value = selectedId || 'classico';
+  }
+
   function posterState() {
     var niche = PRESETS.findNiche(els.niche.value);
     return {
@@ -147,6 +161,7 @@
       amountLabel: state.amountLabel,
       qrMode: state.qrMode,
       qrModel: els.qrModel.value,
+      panelStyle: els.panelStyle.value,
       payload: state.payload,
       uploadImage: state.uploadImage,
       packImages: state.packImages
@@ -349,12 +364,23 @@
     loadNichePack();
     queueRefresh(false);
   });
-  els.variantShuffle.addEventListener('click', function () {
-    rollRandom();
+  /* Sortear composicao: combina nicho + paleta + painel + modelo de QR
+     (e o pack colorido do nicho sorteado entra pela variante do tema). */
+  function sortearComposicao() {
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    var niche = pick(PRESETS.list);
+    els.niche.value = niche.id;
+    var palette = pick(palettesOf(niche.id));
+    populateVariants(niche.id, palette.id);
+    state.randomVariantId = '';
+    if (window.Render && Render.PANEL_STYLES) els.panelStyle.value = pick(Render.PANEL_STYLES).id;
+    if (window.Render && Render.QR_MODELS) els.qrModel.value = pick(Render.QR_MODELS).id;
     syncVariantUI();
     loadNichePack();
     queueRefresh(false);
-  });
+  }
+  els.variantShuffle.addEventListener('click', sortearComposicao);
+  els.panelStyle.addEventListener('change', function () { queueRefresh(false); });
   [els.customBg, els.customBg2, els.customAccent, els.customInk, els.customPill].forEach(function (input) {
     input.addEventListener('input', function () { loadNichePack(); queueRefresh(false); });
   });
@@ -454,6 +480,7 @@
     els.keyType.value = 'cpf';
     state.randomVariantId = '';
     els.qrModel.value = 'classico';
+    els.panelStyle.value = 'classico';
     els.packEnabled.checked = true;
     populateNiches('trancista');
     loadNichePack('trancista');
@@ -480,6 +507,7 @@
   els.form.addEventListener('submit', function (event) { event.preventDefault(); });
 
   populateQrModels('classico');
+  populatePanelStyles('classico');
   populateNiches('trancista');
   loadNichePack('trancista');
   refresh(false);

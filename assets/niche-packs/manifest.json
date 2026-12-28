@@ -961,6 +961,726 @@
       "posicaoSugerida": "rodape",
       "tamanhoPx": "340x340",
       "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1C1A17",
+        "secundaria": "#A8842C",
+        "suave": "#D97B9C"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "salao",
+      "arquivo": "assets/niche-packs/salao/salao-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#EBCB8A",
+        "secundaria": "#F4A9C0",
+        "suave": "#D9A441"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-motivo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-cantoneira.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-divisoria.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-selo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#9C2B23",
+        "secundaria": "#5D4037",
+        "suave": "#C98A4B"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-motivo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "motivo",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "560x560",
+      "descricao": "Motivo central minimalista do nicho; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-cantoneira-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "cantoneira",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira de canto superior; filetes saem das bordas do desenho."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-divisoria-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "divisoria",
+      "posicaoSugerida": "faixa",
+      "tamanhoPx": "1040x76",
+      "descricao": "Divisoria fina com glifo central; usar abaixo do titulo/PIX."
+    },
+    {
+      "nicho": "acougue",
+      "arquivo": "assets/niche-packs/acougue/acougue-selo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E8703A",
+        "secundaria": "#A67C52",
+        "suave": "#EBC9A0"
+      },
+      "tipo": "selo",
+      "posicaoSugerida": "rodape",
+      "tamanhoPx": "340x340",
+      "descricao": "Selo circular discreto; usar pequeno no rodape/canto."
     }
   ]
 }

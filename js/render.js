@@ -172,8 +172,54 @@
     { id: 'borda-fina', label: 'Borda Fina' },
     { id: 'faixa-assimetrica', label: 'Faixa Assimétrica' },
     { id: 'editorial-suave', label: 'Editorial Suave' },
-    { id: 'selo-canto', label: 'Card com Selo no Canto' }
+    { id: 'selo-canto', label: 'Card com Selo no Canto' },
+    { id: 'cantos-marcados', label: 'Cantos Marcados' },
+    { id: 'card-branco-limpo', label: 'Card Branco Limpo' },
+    { id: 'borda-dupla', label: 'Borda Dupla' },
+    { id: 'badge-topo', label: 'Badge no Topo' },
+    { id: 'moldura-suave', label: 'Moldura Suave' }
   ];
+
+  /* Painel/moldura do cartaz inteiro (independente do modelo do QR). */
+  var PANEL_STYLES = [
+    { id: 'classico', label: 'Clássico (sem borda extra)' },
+    { id: 'faixa-superior', label: 'Faixa Superior Forte' },
+    { id: 'cartao-duplo', label: 'Cartão Duplo' },
+    { id: 'moldura-minimalista', label: 'Moldura Minimalista' },
+    { id: 'selo-lateral', label: 'Selo Lateral' },
+    { id: 'editorial-borda', label: 'Editorial com Borda' }
+  ];
+  function findPanelStyle(id) {
+    for (var i = 0; i < PANEL_STYLES.length; i++) if (PANEL_STYLES[i].id === id) return PANEL_STYLES[i];
+    return PANEL_STYLES[0];
+  }
+
+  /* Borda/faixa estrutural do painel, desenhada sobre o fundo (antes do pack). */
+  function drawPanelStyle(ctx, styleId, theme) {
+    var s = findPanelStyle(styleId).id;
+    if (s === 'classico') return;
+    ctx.save();
+    if (s === 'faixa-superior') {
+      ctx.fillStyle = theme.accent; ctx.fillRect(0, 0, W, 26);
+      ctx.fillStyle = theme.accentSoft; ctx.fillRect(0, 26, W, 8);
+    } else if (s === 'cartao-duplo') {
+      ctx.strokeStyle = theme.ink; ctx.lineWidth = 5; ctx.globalAlpha = 0.85;
+      roundRectPath(ctx, 44, 44, W - 88, H - 88, 18); ctx.stroke();
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 3; ctx.globalAlpha = 0.95;
+      roundRectPath(ctx, 58, 58, W - 116, H - 116, 12); ctx.stroke();
+    } else if (s === 'moldura-minimalista') {
+      ctx.strokeStyle = theme.ink; ctx.lineWidth = 2; ctx.globalAlpha = 0.45;
+      roundRectPath(ctx, SAFE - 10, SAFE - 10, W - (SAFE - 10) * 2, H - (SAFE - 10) * 2, 6); ctx.stroke();
+    } else if (s === 'selo-lateral') {
+      ctx.fillStyle = theme.accent; ctx.fillRect(W - 24, 0, 24, H);
+      ctx.fillStyle = theme.accentSoft; ctx.fillRect(W - 32, 0, 8, H);
+      for (var y = 120; y < H; y += 180) diamond(ctx, W - 12, y, 9, '#FFFFFF', 0.9);
+    } else if (s === 'editorial-borda') {
+      ctx.fillStyle = theme.ink; ctx.fillRect(0, 0, 16, H);
+      ctx.fillStyle = theme.accent; ctx.fillRect(26, 0, 6, H);
+    }
+    ctx.restore();
+  }
   function findQrModel(id) {
     for (var i = 0; i < QR_MODELS.length; i++) if (QR_MODELS[i].id === id) return QR_MODELS[i];
     return QR_MODELS[0];
@@ -276,6 +322,54 @@
       ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2); ctx.stroke();
       diamond(ctx, sx, sy, 11, '#FFFFFF', 1);
+      ctx.restore();
+    } else if (model === 'cantos-marcados') {
+      ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 7;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 18); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      /* Cantos grossos DENTRO do card, na margem branca (fora da quiet zone). */
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 14; ctx.lineCap = 'round';
+      var ci = 16, cl = 76;
+      ctx.beginPath();
+      ctx.moveTo(cardX + ci, cardY + ci + cl); ctx.lineTo(cardX + ci, cardY + ci); ctx.lineTo(cardX + ci + cl, cardY + ci);
+      ctx.moveTo(cardX + cardSize - ci - cl, cardY + ci); ctx.lineTo(cardX + cardSize - ci, cardY + ci); ctx.lineTo(cardX + cardSize - ci, cardY + ci + cl);
+      ctx.moveTo(cardX + cardSize - ci, cardY + cardSize - ci - cl); ctx.lineTo(cardX + cardSize - ci, cardY + cardSize - ci); ctx.lineTo(cardX + cardSize - ci - cl, cardY + cardSize - ci);
+      ctx.moveTo(cardX + ci + cl, cardY + cardSize - ci); ctx.lineTo(cardX + ci, cardY + cardSize - ci); ctx.lineTo(cardX + ci, cardY + cardSize - ci - cl);
+      ctx.stroke();
+      ctx.restore();
+    } else if (model === 'card-branco-limpo') {
+      /* O mais economico para impressao: so o retangulo branco, sem sombra/borda. */
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 6); ctx.fill();
+      ctx.restore();
+    } else if (model === 'borda-dupla') {
+      ctx.shadowColor = 'rgba(0,0,0,0.16)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 36); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      strokeCard(ctx, cardX + 10, cardY + 10, cardSize - 20, 30, theme.accent, 5);
+      strokeCard(ctx, cardX + 20, cardY + 20, cardSize - 40, 24, theme.ink, 2);
+      ctx.restore();
+    } else if (model === 'badge-topo') {
+      ctx.shadowColor = 'rgba(0,0,0,0.20)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 36); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      strokeCard(ctx, cardX + 8, cardY + 8, cardSize - 16, 30, theme.accent, 6);
+      /* Badge PIX centrado na borda superior (acima da quiet zone). */
+      ctx.fillStyle = theme.accent;
+      roundRectPath(ctx, W / 2 - 78, cardY - 22, 156, 44, 22); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 24px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('PIX', W / 2, cardY + 1);
+      ctx.restore();
+    } else if (model === 'moldura-suave') {
+      ctx.shadowColor = 'rgba(0,0,0,0.15)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = theme.card;
+      roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 56); ctx.fill();
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      strokeCard(ctx, cardX + 12, cardY + 12, cardSize - 24, 48, theme.accentSoft, 10);
       ctx.restore();
     } else { /* faixa-lateral */
       ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 10;
@@ -473,6 +567,8 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
+    drawPanelStyle(ctx, state.panelStyle, theme);
+
     /* Pack colorido do nicho e a decoracao principal; o ornamento procedural
        do Canvas so entra como fallback sem pack (ausente/desativado). */
     var packInfo = drawPackLayers(ctx, state, theme);
@@ -577,7 +673,7 @@
       }
     }
 
-    return { width: W, height: H, qr: qrInfo };
+    return { width: W, height: H, qr: qrInfo, panelStyle: findPanelStyle(state.panelStyle).id };
   }
 
   function createPosterCanvas(state) {
@@ -646,6 +742,9 @@
     WIDTH: W, HEIGHT: H, SAFE: SAFE,
     QR_MODELS: QR_MODELS,
     findQrModel: findQrModel,
+    PANEL_STYLES: PANEL_STYLES,
+    findPanelStyle: findPanelStyle,
+    drawPanelStyle: drawPanelStyle,
     drawPoster: drawPoster,
     createPosterCanvas: createPosterCanvas,
     downloadPng: downloadPng,
