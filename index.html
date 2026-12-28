@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cartaz Pix 10x15 cm (300 DPI) para impressão: QR Code real via BRCode ou upload, temas por nicho. 100% no navegador, sem backend.">
+  <title>Pix Cartaz 10×15 — gerador de cartaz Pix</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <p class="brand">Pix Cartaz <span>10×15</span></p>
+        <p class="brand-sub">Cartaz de pagamento Pix para balcão e mesa — pronto para imprimir.</p>
+      </div>
+      <p class="badge">10 cm × 15 cm · 300 DPI · PNG 1181×1772</p>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h1 id="form-title">Dados do cartaz</h1>
+
+      <form id="pix-form" novalidate>
+        <fieldset>
+          <legend>1 · Chave Pix (modo BRCode)</legend>
+
+          <div class="field">
+            <label for="key-type">Tipo de chave</label>
+            <select id="key-type" name="key-type">
+              <option value="cpf" selected>CPF</option>
+              <option value="cnpj">CNPJ</option>
+              <option value="telefone">Telefone</option>
+              <option value="email">E-mail</option>
+              <option value="aleatoria">Aleatória</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="key-value">Valor da chave <span aria-hidden="true">*</span></label>
+            <input id="key-value" name="key-value" type="text" inputmode="text" autocomplete="off"
+                   placeholder="Ex.: CPF, telefone com DDD, e-mail ou UUID"
+                   aria-describedby="key-error">
+            <p class="error" id="key-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="holder-name">Nome completo do titular / nome da loja <span aria-hidden="true">*</span></label>
+            <input id="holder-name" name="holder-name" type="text" autocomplete="organization"
+                   placeholder="Como aparece no banco e no cartaz" maxlength="60"
+                   aria-describedby="name-error">
+            <p class="error" id="name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="bank">Banco / instituição financeira <span aria-hidden="true">*</span></label>
+            <input id="bank" name="bank" type="text" autocomplete="off" list="bank-list"
+                   placeholder="Ex.: Nubank, Caixa, Banco do Brasil…" maxlength="40"
+                   aria-describedby="bank-error">
+            <datalist id="bank-list">
+              <option value="Nubank"></option>
+              <option value="Banco do Brasil"></option>
+              <option value="Caixa Econômica Federal"></option>
+              <option value="Itaú"></option>
+              <option value="Bradesco"></option>
+              <option value="Santander"></option>
+              <option value="Banco Inter"></option>
+              <option value="Mercado Pago"></option>
+              <option value="PicPay"></option>
+              <option value="Sicoob"></option>
+              <option value="Sicredi"></option>
+              <option value="PagBank"></option>
+              <option value="Outro"></option>
+            </datalist>
+            <p class="error" id="bank-error" role="alert" hidden></p>
+            <p class="hint">Exibido como selo discreto no cartaz, sem usar a cor da marca do banco.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · Visual do cartaz</legend>
+
+          <div class="field">
+            <label for="niche">Tema / nicho</label>
+            <select id="niche" name="niche"></select>
+          </div>
+
+          <div class="field">
+            <label for="variant">Combinação de cores</label>
+            <select id="variant" name="variant"></select>
+            <div class="variant-tools">
+              <p class="hint" id="variant-note" aria-live="polite"></p>
+              <button type="button" class="btn btn-ghost btn-small" id="variant-shuffle" hidden>↻ Outra aleatória</button>
+            </div>
+          </div>
+
+          <div class="field custom-colors" id="custom-colors" hidden>
+            <p class="custom-title">Suas cores (valem para este tema)</p>
+            <div class="custom-grid">
+              <label>Fundo inicial <input type="color" id="custom-bg" value="#FBF1DF"></label>
+              <label>Fundo final (degradê) <input type="color" id="custom-bg2" value="#F3DFC2"></label>
+              <label>Destaque (PIX e molduras) <input type="color" id="custom-accent" value="#B57E28"></label>
+              <label>Texto principal <input type="color" id="custom-ink" value="#2A1806"></label>
+              <label>Fundo da chave <input type="color" id="custom-pill" value="#2A1806"></label>
+            </div>
+            <p class="hint">Ornamento e tipografia continuam os do tema/nicho. O selo do banco segue discreto.</p>
+          </div>
+
+          <div class="field">
+            <label for="qr-model">Modelo do QR Code</label>
+            <select id="qr-model" name="qr-model"></select>
+            <p class="hint">Todos preservam a quiet zone branca e o alto contraste do QR.</p>
+          </div>
+
+          <div class="field">
+            <label class="check-card">
+              <input type="checkbox" id="pack-enabled" checked>
+              <span><strong>Usar pack decorativo do nicho</strong><small>PNGs coloridos locais em ./assets/niche-packs/ (manifest.json). Desmarque para usar só o desenho em Canvas.</small></span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="city">Cidade do recebedor</label>
+              <input id="city" name="city" type="text" autocomplete="off" value="TEODORO SAMPAIO" maxlength="30">
+              <p class="hint">Usada no Pix (maiúsculas, sem acento). Padrão: Teodoro Sampaio.</p>
+            </div>
+            <div class="field">
+              <label for="amount">Valor fixo (opcional)</label>
+              <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Vazio = Pix aberto">
+            </div>
+          </div>
+          <p class="error" id="amount-error" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · QR Code</legend>
+          <div class="radio-row" role="radiogroup" aria-label="Modo do QR Code">
+            <label class="radio-card">
+              <input type="radio" name="qr-mode" value="emv" checked>
+              <span><strong>Gerar pelo BRCode</strong><small>QR real a partir da chave acima</small></span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="qr-mode" value="upload">
+              <span><strong>Enviar imagem do QR</strong><small>PNG puro, encaixado com margem branca</small></span>
+            </label>
+          </div>
+
+          <div class="field" id="upload-field" hidden>
+            <label for="qr-upload">Imagem do QR Code (PNG)</label>
+            <input id="qr-upload" name="qr-upload" type="file" accept="image/png,image/jpeg,image/webp">
+            <div class="upload-preview" id="upload-preview" hidden>
+              <img id="upload-thumb" alt="">
+              <button type="button" class="btn btn-ghost" id="upload-remove">Remover imagem</button>
+            </div>
+            <p class="hint">A imagem é centralizada sobre fundo branco com quiet zone no cartaz. Não há payload neste modo.</p>
+          </div>
+        </fieldset>
+
+        <div class="field" id="payload-field">
+          <label for="payload">Pix Copia e Cola <small>(fora da imagem — não aparece no cartaz)</small></label>
+          <textarea id="payload" rows="3" readonly spellcheck="false"
+                    placeholder="Preencha nome, banco e uma chave válida para gerar o código."></textarea>
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="copy-payload" disabled>Copiar Pix Copia e Cola</button>
+            <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <p class="privacy">Privacidade: os dados ficam apenas na memória desta aba, durante a sessão. Nada é salvo no navegador por padrão.</p>
+        <button type="button" class="btn btn-ghost" id="clear-all">Limpar tudo desta sessão</button>
+      </form>
+    </section>
+
+    <section class="panel preview-panel" aria-labelledby="preview-title">
+      <div class="preview-head">
+        <h2 id="preview-title">Pré-visualização</h2>
+        <p>10 × 15 cm · margem de segurança de ~5 mm</p>
+      </div>
+      <figure class="poster-frame">
+        <canvas id="poster" width="1181" height="1772" aria-label="Pré-visualização do cartaz Pix 10 por 15 cm"></canvas>
+      </figure>
+      <p class="status" id="form-status" aria-live="polite">Preencha os dados para gerar o QR Code.</p>
+      <button type="button" class="btn btn-download" id="download-png" disabled>
+        Baixar PNG 1181×1772 (10×15 cm)
+      </button>
+      <p class="hint center">Imprima em 10×15 cm a 300 DPI, ou revele em papel fotográfico.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Projeto estático, sem backend — funciona abrindo o arquivo localmente ou publicado no GitHub Pages. Arquivos do projeto em <code>./</code>, biblioteca de QR em <code>./vendor/</code>.</p>
+  </footer>
+
+  <noscript><p class="wrap noscript">Ative o JavaScript para gerar o cartaz. Nenhum dado sai do seu navegador.</p></noscript>
+
+  <script src="./vendor/qrcode-generator.js"></script>
+  <script src="./js/pix-emv.js"></script>
+  <script src="./js/presets.js"></script>
+  <script src="./js/render.js"></script>
+  <script src="./assets/niche-packs/manifest.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Temporarios e caches
+tmp/
+*.tmp.*
+teste-aceite*
+*.log
+
+# PNGs de teste com dados reais de clientes (nunca versionar)
+*.local.png
+*-teste.png
+teste*.png
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencias locais (o projeto e estatico puro; vendor/ e versionado)
+node_modules/
+
+# Referencias visuais locais: artes originais em assets/refs/ NAO entram
+# no commit publico (podem conter nomes/telefones de templates de clientes).
+# Os packs publicados ficam em assets/niche-packs/ (estes sim sao versionados).
+assets/refs/
