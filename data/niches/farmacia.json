@@ -1,0 +1,30 @@
+{
+  "id": "farmacia",
+  "pastaPack": "farmacia",
+  "palavras": [
+    "Verde Cruz",
+    "Azul Drogaria",
+    "Branco Menta",
+    "Escuro Teal",
+    "Lavanda Cuidado",
+    "Menta Coral",
+    "Rosa Cuidado",
+    "Saúde em Dia",
+    "Farmácia Viva",
+    "Cuidado Diário"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#0E7A4C",
+      "secundaria": "#1565A6",
+      "suave": "#35C4B5"
+    },
+    "alternativa": {
+      "primaria": "#5FBF8A",
+      "secundaria": "#7FB8EC",
+      "suave": "#8FE0D2"
+    }
+  },
+  "glifo": "plus",
+  "variacoesPorNicho": 50
+}

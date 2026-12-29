@@ -43,7 +43,12 @@ sessão** apaga o estado. Não há envio para servidores.
 ./js/pix-emv.js     payload EMV/BRCode Pix + CRC16-CCITT + validações/máscaras
 ./js/presets.js     14 nichos × 7 paletas cada (98 no total)
 ./js/render.js      desenho do cartaz em <canvas>, modelos de QR e exportação PNG
-./js/app.js         estado em memória, validação, packs, upload e download
+./js/layouts-base.js  catálogo de painéis/molduras (12)
+./js/qr-frames.js     catálogo de estilos de QR (17)
+./js/catalog-builder.js  50 variações nomeadas por nicho (paramétrico/seed)
+./js/catalog-seeds.js  fallback embutido das sementes do catálogo
+./data/niches/*.json   sementes por nicho (palavras, cores do pack, glifo)
+./js/app.js         estado em memória, validação, packs, catálogo, upload e download
 ./vendor/           qrcode-generator (MIT, Kazuhiko Arase, via cdnjs 1.4.4)
 ./assets/refs/      modelos antigos de referência (LOCAL, ignorado no Git — ver abaixo)
 ./assets/niche-packs/  PNGs coloridos locais por nicho + manifest.json/manifest.js
@@ -106,8 +111,13 @@ desenhos próprios em Canvas.
   zone, os módulos continuam pretos e quadrados, e o upload é encaixado
   sem distorcer a proporção (validado: mesmos módulos em todos os modelos
   e QR decodificado).
-- **Packs decorativos coloridos** (`./assets/niche-packs/<nicho>/`, 12 PNGs
-  transparentes por nicho × 14 nichos = 168 arquivos — motivo, cantoneira, divisória, selo, faixa e detalhe em 2
+- **Catálogo paramétrico**: cada nicho tem **50 variações nomeadas**
+  (paleta × painel × QR × pack, determinísticas por seed, em
+  `js/catalog-builder.js` + `data/niches/*.json`), com busca/filtro na UI
+  e o botão **Sortear composição** sorteando do catálogo.
+- **Packs decorativos coloridos** (`./assets/niche-packs/<nicho>/`, 200 PNGs
+  no total — 12 por nicho e 16 nos 8 prioritários, com os tipos extras
+  faixa-topo/cantoinf; motivo, cantoneira, divisória, selo, faixa e detalhe em 2
   variantes de cor: **principal** para fundos claros e **alternativa**
   para fundos escuros; gerados por código e registrados em
   `manifest.json` com `variante`, `cores`, `fundoRecomendado` e posição

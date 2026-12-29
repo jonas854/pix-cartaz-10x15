@@ -1,0 +1,30 @@
+{
+  "id": "presentes",
+  "pastaPack": "presentes",
+  "palavras": [
+    "Coral Presente",
+    "Sage Artesanal",
+    "Vinho Coral",
+    "Mostarda & Creme",
+    "Céu & Coral",
+    "Rosa Kraft",
+    "Menta Presente",
+    "Feito à Mão",
+    "Laço & Papel",
+    "Caixinha Surpresa"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#E4653A",
+      "secundaria": "#3E9B7A",
+      "suave": "#EC6FA0"
+    },
+    "alternativa": {
+      "primaria": "#F5A25E",
+      "secundaria": "#7BD88F",
+      "suave": "#F4A9C0"
+    }
+  },
+  "glifo": "bow",
+  "variacoesPorNicho": 50
+}

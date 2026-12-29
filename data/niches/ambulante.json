@@ -1,0 +1,30 @@
+{
+  "id": "ambulante",
+  "pastaPack": "ambulante",
+  "palavras": [
+    "Feira Viva",
+    "Verde Feira",
+    "Amarelo Barraca",
+    "Noite de Rua",
+    "Vermelho Feira",
+    "Céu & Barraca",
+    "Turquesa Feira",
+    "Ponto Fixo",
+    "Rua & Sabor",
+    "Barraca Colorida"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#E86A17",
+      "secundaria": "#1E7A4C",
+      "suave": "#B03A2E"
+    },
+    "alternativa": {
+      "primaria": "#F5A25E",
+      "secundaria": "#7BD88F",
+      "suave": "#F28C6B"
+    }
+  },
+  "glifo": "sun",
+  "variacoesPorNicho": 50
+}

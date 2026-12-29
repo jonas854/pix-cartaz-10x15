@@ -1,0 +1,30 @@
+{
+  "id": "acougue",
+  "pastaPack": "acougue",
+  "palavras": [
+    "Corte Vermelho",
+    "Marrom Couro",
+    "Escuro Churras",
+    "Terracota Vitrine",
+    "Temperos Verdes",
+    "Grafite Faca",
+    "Dourado Corte",
+    "Corte Certo",
+    "Vitrine Premium",
+    "Churras & Conveniência"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#9C2B23",
+      "secundaria": "#5D4037",
+      "suave": "#C98A4B"
+    },
+    "alternativa": {
+      "primaria": "#E8703A",
+      "secundaria": "#A67C52",
+      "suave": "#EBC9A0"
+    }
+  },
+  "glifo": "diamond",
+  "variacoesPorNicho": 50
+}

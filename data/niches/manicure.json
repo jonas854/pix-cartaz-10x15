@@ -1,0 +1,30 @@
+{
+  "id": "manicure",
+  "pastaPack": "manicure",
+  "palavras": [
+    "Rosé Suave",
+    "Vinho Dourado",
+    "Bordô Coral",
+    "Lilás Doce",
+    "Pêssego Gold",
+    "Preto Rosé",
+    "Champagne Nude",
+    "Brilho nas Mãos",
+    "Unha Perfeita",
+    "Doce Charme"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#D97B9C",
+      "secundaria": "#E8836B",
+      "suave": "#8B6BB8"
+    },
+    "alternativa": {
+      "primaria": "#F4A9C0",
+      "secundaria": "#F5A25E",
+      "suave": "#C3AEE0"
+    }
+  },
+  "glifo": "sparkle",
+  "variacoesPorNicho": 50
+}

@@ -1,0 +1,30 @@
+{
+  "id": "salao",
+  "pastaPack": "salao",
+  "palavras": [
+    "Preto Dourado",
+    "Marfim Dourado",
+    "Lilás Sedução",
+    "Vinho Salão",
+    "Coral Chic",
+    "Petróleo Salão",
+    "Verde Salão",
+    "Salão Vivo",
+    "Beleza Própria",
+    "Corte & Brilho"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#1C1A17",
+      "secundaria": "#A8842C",
+      "suave": "#D97B9C"
+    },
+    "alternativa": {
+      "primaria": "#EBCB8A",
+      "secundaria": "#F4A9C0",
+      "suave": "#D9A441"
+    }
+  },
+  "glifo": "sparkle",
+  "variacoesPorNicho": 50
+}

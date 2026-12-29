@@ -161,42 +161,14 @@
     ctx.restore();
   }
 
-  /* Modelos visuais de apresentacao do QR. A moldura fica SEMPRE fora da quiet zone:
-     os modulos sao pretos, quadrados e sem estilizacao (leitura preservada). */
-  var QR_MODELS = [
-    { id: 'classico', label: 'Clássico com Margem' },
-    { id: 'cantos-selo', label: 'Cantos Arredondados + Selo' },
-    { id: 'moldura-dupla', label: 'Moldura Dupla / Editorial' },
-    { id: 'card-flutuante', label: 'Card Flutuante com Sombra' },
-    { id: 'faixa-lateral', label: 'Faixa Lateral / Assinatura' },
-    { id: 'borda-fina', label: 'Borda Fina' },
-    { id: 'faixa-assimetrica', label: 'Faixa Assimétrica' },
-    { id: 'editorial-suave', label: 'Editorial Suave' },
-    { id: 'selo-canto', label: 'Card com Selo no Canto' },
-    { id: 'cantos-marcados', label: 'Cantos Marcados' },
-    { id: 'card-branco-limpo', label: 'Card Branco Limpo' },
-    { id: 'borda-dupla', label: 'Borda Dupla' },
-    { id: 'badge-topo', label: 'Badge no Topo' },
-    { id: 'moldura-suave', label: 'Moldura Suave' },
-    { id: 'cantos-finos', label: 'Cantos Finos (sem card)' },
-    { id: 'selo-redondo', label: 'Selo Redondo no Rodapé' },
-    { id: 'faixa-inferior', label: 'Faixa Inferior Assinatura' }
+  /* Modelos de QR/painel vivem nos modulos js/qr-frames.js e js/layouts-base.js
+     (carregados antes deste arquivo). Fallback minimo se nao carregarem. */
+  var QR_MODELS = global.QR_CATALOG || global.QR_MODELS || [
+    { id: 'classico', label: 'Clássico com Margem' }
   ];
 
-  /* Painel/moldura do cartaz inteiro (independente do modelo do QR). */
-  var PANEL_STYLES = [
-    { id: 'classico', label: 'Clássico (sem borda extra)' },
-    { id: 'editorial-classico', label: 'Editorial Clássico' },
-    { id: 'faixa-superior', label: 'Faixa Superior Forte' },
-    { id: 'borda-dupla-dourada', label: 'Borda Dupla Dourada' },
-    { id: 'cartao-duplo', label: 'Cartão Duplo / Dividido' },
-    { id: 'selo-lateral', label: 'Selo Lateral' },
-    { id: 'moldura-minimalista', label: 'Moldura Minimalista' },
-    { id: 'bloco-assinatura', label: 'Bloco Assinatura' },
-    { id: 'cantoneira-geometrica', label: 'Cantoneira Geométrica' },
-    { id: 'topo-arco-onda', label: 'Topo em Arco / Onda' },
-    { id: 'moldura-poster-tag', label: 'Moldura Poster / Tag' },
-    { id: 'editorial-borda', label: 'Editorial com Borda' }
+  var PANEL_STYLES = global.PANEL_CATALOG || global.PANEL_STYLES || [
+    { id: 'classico', label: 'Clássico (sem borda extra)' }
   ];
   function findPanelStyle(id) {
     for (var i = 0; i < PANEL_STYLES.length; i++) if (PANEL_STYLES[i].id === id) return PANEL_STYLES[i];
@@ -627,7 +599,19 @@
   /* Camadas do pack colorido do nicho. Retorna { divider, any }:
      any=true quando qualquer PNG do pack foi desenhado (desliga o procedural). */
   function drawPackLayers(ctx, state, theme) {
-    var pack = state.packImages || {};
+    /* app.js guarda as imagens pelo `tipo` do manifest (pt-BR); aceita tambem
+       as chaves antigas em ingles para compatibilidade. */
+    var raw = state.packImages || {};
+    var pack = {
+      motif: raw.motivo || raw.motif,
+      corner: raw.cantoneira || raw.corner,
+      divider: raw.divisoria || raw.divider,
+      seal: raw.selo || raw.seal,
+      faixa: raw.faixa,
+      detalhe: raw.detalhe,
+      faixaTopo: raw['faixa-topo'] || raw.faixatopo,
+      cantoInf: raw.cantoinf || raw.cantoInf
+    };
     var info = { divider: false, any: false };
     /* canto superior esquerdo (cantoneira) */
     info.any = drawPackLayer(ctx, pack.corner, 20, 20, 300, 300, 0.55) || info.any;
@@ -650,6 +634,10 @@
     info.any = drawPackLayer(ctx, pack.detalhe, W - 234, 20, 210, 210, 0.55) || info.any;
     /* faixa padronizada na faixa inferior (acima da borda do rodape) */
     info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - 190, 900, 130, 0.50) || info.any;
+    /* faixa superior do pack (nichos prioritarios) */
+    info.any = drawPackLayer(ctx, pack.faixaTopo, Math.round(W / 2 - 450), 6, 900, 99, 0.50) || info.any;
+    /* cantoneira inferior (PNG ja espelhado no arquivo) no canto inferior direito */
+    info.any = drawPackLayer(ctx, pack.cantoInf, W - 320, H - 320, 300, 300, 0.50) || info.any;
     return info;
   }
 

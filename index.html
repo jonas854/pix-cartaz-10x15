@@ -126,6 +126,15 @@
             </label>
           </div>
 
+          <div class="field">
+            <label for="catalog-search">Catálogo de variações <small>(50 por nicho)</small></label>
+            <input id="catalog-search" type="search" autocomplete="off"
+                   placeholder="Buscar por nome, paleta, painel ou QR…">
+            <p class="hint" id="catalog-count" aria-live="polite"></p>
+            <div class="catalog-list" id="catalog-list"></div>
+            <p class="hint">Clique numa variação para aplicar a paleta + painel + QR dela.</p>
+          </div>
+
           <div class="field-row">
             <div class="field">
               <label for="city">Cidade do recebedor</label>
@@ -204,8 +213,12 @@
   <script src="./vendor/qrcode-generator.js"></script>
   <script src="./js/pix-emv.js"></script>
   <script src="./js/presets.js"></script>
+  <script src="./js/layouts-base.js"></script>
+  <script src="./js/qr-frames.js"></script>
   <script src="./js/render.js"></script>
   <script src="./assets/niche-packs/manifest.js"></script>
+  <script src="./js/catalog-seeds.js"></script>
+  <script src="./js/catalog-builder.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,30 @@
+{
+  "id": "mercadinho",
+  "pastaPack": "mercadinho",
+  "palavras": [
+    "Fresquinho",
+    "Amarelo Oferta",
+    "Laranja Mercado",
+    "Verde Escuro",
+    "Azul Gelo",
+    "Vermelho Oferta",
+    "Marrom Mercado",
+    "Mercearia Viva",
+    "Preço Baixo",
+    "Compra do Dia"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#2E7D32",
+      "secundaria": "#E3B341",
+      "suave": "#D95D0F"
+    },
+    "alternativa": {
+      "primaria": "#7BD88F",
+      "secundaria": "#F5A25E",
+      "suave": "#F28C6B"
+    }
+  },
+  "glifo": "leaf",
+  "variacoesPorNicho": 50
+}

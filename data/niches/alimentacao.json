@@ -1,0 +1,30 @@
+{
+  "id": "alimentacao",
+  "pastaPack": "alimentacao",
+  "palavras": [
+    "Quentinho",
+    "Fresco da Casa",
+    "Bordô & Creme",
+    "Oliva & Tomate",
+    "Açafrão Verde",
+    "Chocolate Caramelo",
+    "Manjericão Seco",
+    "Panela Cheia",
+    "Sabor da Casa",
+    "Delivery Vivo"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#D94F26",
+      "secundaria": "#3E7C3A",
+      "suave": "#B07E10"
+    },
+    "alternativa": {
+      "primaria": "#F19A4B",
+      "secundaria": "#8FC07F",
+      "suave": "#E3B341"
+    }
+  },
+  "glifo": "leaf",
+  "variacoesPorNicho": 50
+}

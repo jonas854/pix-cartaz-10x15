@@ -1,0 +1,30 @@
+{
+  "id": "assistencia",
+  "pastaPack": "assistencia-tecnica",
+  "palavras": [
+    "Azul Tech",
+    "Grafite Pro",
+    "Petróleo Vivo",
+    "Limão Tech",
+    "Suporte Ágil",
+    "Violeta Tech",
+    "Turquesa Pro",
+    "Tela Nova",
+    "Chip Rápido",
+    "Assistência Express"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#1D7ED6",
+      "secundaria": "#35C4B5",
+      "suave": "#6E7B8B"
+    },
+    "alternativa": {
+      "primaria": "#35C4B5",
+      "secundaria": "#7FB8EC",
+      "suave": "#B9C6D9"
+    }
+  },
+  "glifo": "bolt",
+  "variacoesPorNicho": 50
+}

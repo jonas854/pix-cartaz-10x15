@@ -2521,6 +2521,486 @@
       "posicaoSugerida": "canto",
       "tamanhoPx": "360x360",
       "descricao": "Detalhe tematico com glifo central e circulo tracejado; usar em canto com baixa opacidade."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#B57E28",
+        "secundaria": "#C25E33",
+        "suave": "#8E3446"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#B57E28",
+        "secundaria": "#C25E33",
+        "suave": "#8E3446"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E8836B",
+        "suave": "#D9A0B2"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "trancista",
+      "arquivo": "assets/niche-packs/trancista/trancista-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E8836B",
+        "suave": "#D9A0B2"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#8E3446",
+        "secundaria": "#B08D57",
+        "suave": "#1E6E7A"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#8E3446",
+        "secundaria": "#B08D57",
+        "suave": "#1E6E7A"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E08A7A",
+        "suave": "#35C4B5"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "barbearia",
+      "arquivo": "assets/niche-packs/barbearia/barbearia-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#E3B341",
+        "secundaria": "#E08A7A",
+        "suave": "#35C4B5"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D97B9C",
+        "secundaria": "#E8836B",
+        "suave": "#8B6BB8"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D97B9C",
+        "secundaria": "#E8836B",
+        "suave": "#8B6BB8"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F4A9C0",
+        "secundaria": "#F5A25E",
+        "suave": "#C3AEE0"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "manicure",
+      "arquivo": "assets/niche-packs/manicure/manicure-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F4A9C0",
+        "secundaria": "#F5A25E",
+        "suave": "#C3AEE0"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1D7ED6",
+        "secundaria": "#35C4B5",
+        "suave": "#6E7B8B"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#1D7ED6",
+        "secundaria": "#35C4B5",
+        "suave": "#6E7B8B"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#7FB8EC",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "assistencia-tecnica",
+      "arquivo": "assets/niche-packs/assistencia-tecnica/assistencia-tecnica-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#35C4B5",
+        "secundaria": "#7FB8EC",
+        "suave": "#B9C6D9"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#E86A17",
+        "secundaria": "#1E7A4C",
+        "suave": "#B03A2E"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "ambulante",
+      "arquivo": "assets/niche-packs/ambulante/ambulante-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F5A25E",
+        "secundaria": "#7BD88F",
+        "suave": "#F28C6B"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#D92B1F",
+        "secundaria": "#1D3557",
+        "suave": "#F2A007"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "motoboy",
+      "arquivo": "assets/niche-packs/motoboy/motoboy-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#F28C6B",
+        "secundaria": "#7FB8EC",
+        "suave": "#F2A007"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#0E7A4C",
+        "secundaria": "#1565A6",
+        "suave": "#35C4B5"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "farmacia",
+      "arquivo": "assets/niche-packs/farmacia/farmacia-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#5FBF8A",
+        "secundaria": "#7FB8EC",
+        "suave": "#8FE0D2"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-faixa-topo.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-cantoinf.png",
+      "variante": "principal",
+      "fundoRecomendado": "claro",
+      "cores": {
+        "primaria": "#2E7D32",
+        "secundaria": "#E3B341",
+        "suave": "#D95D0F"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-faixa-topo-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "faixa-topo",
+      "posicaoSugerida": "topo",
+      "tamanhoPx": "1040x110",
+      "descricao": "Faixa superior padronizada do nicho; usar no topo do cartaz."
+    },
+    {
+      "nicho": "mercadinho",
+      "arquivo": "assets/niche-packs/mercadinho/mercadinho-cantoinf-alternativa.png",
+      "variante": "alternativa",
+      "fundoRecomendado": "escuro",
+      "cores": {
+        "primaria": "#7BD88F",
+        "secundaria": "#F5A25E",
+        "suave": "#F28C6B"
+      },
+      "tipo": "cantoinf",
+      "posicaoSugerida": "canto",
+      "tamanhoPx": "460x460",
+      "descricao": "Cantoneira espelhada para o canto inferior direito."
     }
   ]
 }

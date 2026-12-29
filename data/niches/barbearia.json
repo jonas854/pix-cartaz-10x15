@@ -1,0 +1,30 @@
+{
+  "id": "barbearia",
+  "pastaPack": "barbearia",
+  "palavras": [
+    "Navalha Clássica",
+    "Madeira Nobre",
+    "Papel & Tinta",
+    "Aço & Marinho",
+    "Latão Verde",
+    "Couro & Areia",
+    "Mostarda Forte",
+    "Grafite Urbano",
+    "Barba Feita",
+    "Estilo Clássico"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#8E3446",
+      "secundaria": "#B08D57",
+      "suave": "#1E6E7A"
+    },
+    "alternativa": {
+      "primaria": "#E3B341",
+      "secundaria": "#E08A7A",
+      "suave": "#35C4B5"
+    }
+  },
+  "glifo": "scissors",
+  "variacoesPorNicho": 50
+}

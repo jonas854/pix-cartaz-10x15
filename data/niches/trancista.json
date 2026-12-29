@@ -1,0 +1,30 @@
+{
+  "id": "trancista",
+  "pastaPack": "trancista",
+  "palavras": [
+    "Trança Solta",
+    "Terra & Ouro",
+    "Noite Âmbar",
+    "Nude Elegante",
+    "Vinho & Creme",
+    "Caramelo",
+    "Oliva & Areia",
+    "Café & Canela",
+    "Brilho de Fios",
+    "Raiz & Beleza"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#B57E28",
+      "secundaria": "#C25E33",
+      "suave": "#8E3446"
+    },
+    "alternativa": {
+      "primaria": "#E3B341",
+      "secundaria": "#E8836B",
+      "suave": "#D9A0B2"
+    }
+  },
+  "glifo": "braid",
+  "variacoesPorNicho": 50
+}

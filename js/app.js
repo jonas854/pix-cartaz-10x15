@@ -11,6 +11,7 @@
     customBg: $('custom-bg'), customBg2: $('custom-bg2'), customAccent: $('custom-accent'),
     customInk: $('custom-ink'), customPill: $('custom-pill'), qrModel: $('qr-model'),
     panelStyle: $('panel-style'),
+    catalogSearch: $('catalog-search'), catalogList: $('catalog-list'), catalogCount: $('catalog-count'),
     packEnabled: $('pack-enabled'),
     city: $('city'), amount: $('amount'), payload: $('payload'), payloadField: $('payload-field'),
     copyBtn: $('copy-payload'), copyStatus: $('copy-status'),
@@ -27,6 +28,7 @@
     merchantName: '', merchantCity: 'TEODORO SAMPAIO',
     uploadImage: null, uploadUrl: '',
     randomVariantId: '',
+    catalogPalavras: {},
     packImages: {}, packKey: '', packToken: 0
   };
   var renderQueued = false;
@@ -354,6 +356,8 @@
     state.randomVariantId = '';
     populateVariants(els.niche.value);
     loadNichePack(els.niche.value);
+    renderCatalogList();
+    loadCatalogDataFor(els.niche.value);
     queueRefresh(false);
   });
   els.variant.addEventListener('change', function () {
@@ -364,14 +368,85 @@
     loadNichePack();
     queueRefresh(false);
   });
-  /* Sortear composicao: combina nicho + paleta + painel + modelo de QR
-     (e o pack colorido do nicho sorteado entra pela variante do tema). */
+  /* Catalogo parametrico (50 variacoes/nicho): js/catalog-builder.js + ./data/niches/*.json */
+  function catalogForNiche(nicheId) {
+    if (!window.CatalogBuilder || !window.Render) return [];
+    return CatalogBuilder.build(nicheId, {
+      palettes: palettesOf(nicheId),
+      panels: Render.PANEL_STYLES,
+      qrModels: Render.QR_MODELS,
+      palavras: state.catalogPalavras[nicheId],
+      packVariantForTheme: PRESETS.packVariantForTheme
+    });
+  }
+
+  function applyVariation(v) {
+    if (v.nicheId !== els.niche.value) {
+      els.niche.value = v.nicheId;
+      populateVariants(v.nicheId, v.paletteId);
+    } else {
+      els.variant.value = v.paletteId;
+    }
+    state.randomVariantId = '';
+    els.panelStyle.value = v.panelId;
+    els.qrModel.value = v.qrModelId;
+    syncVariantUI();
+    loadNichePack();
+    queueRefresh(false);
+  }
+
+  function renderCatalogList() {
+    if (!els.catalogList || !window.CatalogBuilder) return;
+    var nicheId = els.niche.value;
+    var variations = catalogForNiche(nicheId);
+    var filtered = CatalogBuilder.filter(variations, els.catalogSearch.value);
+    var nicheLabel = PRESETS.findNiche(nicheId).label;
+    els.catalogCount.textContent = filtered.length + ' de ' + variations.length + ' variações em ' + nicheLabel;
+    els.catalogList.innerHTML = '';
+    if (!filtered.length) {
+      var empty = document.createElement('p');
+      empty.className = 'catalog-empty';
+      empty.textContent = 'Nenhuma variação encontrada para essa busca.';
+      els.catalogList.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'catalog-item';
+      btn.textContent = v.nome;
+      var small = document.createElement('small');
+      small.textContent = v.paletteLabel + ' · ' + v.panelLabel + ' · ' + v.qrLabel;
+      btn.appendChild(small);
+      btn.addEventListener('click', function () { applyVariation(v); });
+      els.catalogList.appendChild(btn);
+    });
+  }
+
+  function loadCatalogDataFor(nicheId) {
+    if (!window.CatalogBuilder || !CatalogBuilder.loadNicheData) return;
+    CatalogBuilder.loadNicheData(nicheId).then(function (doc) {
+      if (doc && doc.palavras) {
+        state.catalogPalavras[nicheId] = doc.palavras;
+        if (els.niche.value === nicheId) renderCatalogList();
+      }
+    });
+  }
+  els.catalogSearch.addEventListener('input', function () { renderCatalogList(); });
+
+  /* Sortear composicao: sorteia uma das 50 variacoes do catalogo de um nicho
+     (paleta + painel + QR nomeados), com o pack colorido do nicho sorteado. */
   function sortearComposicao() {
     function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     var niche = pick(PRESETS.list);
+    var variations = catalogForNiche(niche.id);
+    if (variations.length) {
+      applyVariation(pick(variations));
+      loadCatalogDataFor(niche.id);
+      return;
+    }
     els.niche.value = niche.id;
-    var palette = pick(palettesOf(niche.id));
-    populateVariants(niche.id, palette.id);
+    populateVariants(niche.id, pick(palettesOf(niche.id)).id);
     state.randomVariantId = '';
     if (window.Render && Render.PANEL_STYLES) els.panelStyle.value = pick(Render.PANEL_STYLES).id;
     if (window.Render && Render.QR_MODELS) els.qrModel.value = pick(Render.QR_MODELS).id;
@@ -484,6 +559,9 @@
     els.packEnabled.checked = true;
     populateNiches('trancista');
     loadNichePack('trancista');
+    els.catalogSearch.value = '';
+    renderCatalogList();
+    loadCatalogDataFor('trancista');
     clearUploadSilent();
     var emvRadio = document.querySelector('input[name="qr-mode"][value="emv"]');
     if (emvRadio) { emvRadio.checked = true; }
@@ -510,5 +588,7 @@
   populatePanelStyles('classico');
   populateNiches('trancista');
   loadNichePack('trancista');
+  renderCatalogList();
+  loadCatalogDataFor('trancista');
   refresh(false);
 })();

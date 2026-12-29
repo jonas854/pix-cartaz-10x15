@@ -1,0 +1,30 @@
+{
+  "id": "generico",
+  "pastaPack": "generico",
+  "palavras": [
+    "Petróleo Elegante",
+    "Neutro Grafite",
+    "Petróleo Profundo",
+    "Papel Editorial",
+    "Azul Atlântico",
+    "Arena & Terracota",
+    "Areia & Petróleo",
+    "Simples & Chic",
+    "Versátil Vivo",
+    "Marca Própria"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#0E7A6D",
+      "secundaria": "#A8842C",
+      "suave": "#4A4A42"
+    },
+    "alternativa": {
+      "primaria": "#35C4B5",
+      "secundaria": "#E3C97A",
+      "suave": "#B9C6D9"
+    }
+  },
+  "glifo": "diamond",
+  "variacoesPorNicho": 50
+}

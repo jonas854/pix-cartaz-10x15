@@ -1,0 +1,30 @@
+{
+  "id": "moda",
+  "pastaPack": "moda",
+  "palavras": [
+    "Preto Atemporal",
+    "Terracota Chic",
+    "Editorial Papel",
+    "Bordô Creme",
+    "Garrafa Costura",
+    "Dourado Fosco",
+    "Marfim Camel",
+    "Vitrine Viva",
+    "Estilo Próprio",
+    "Look do Dia"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#1C1A17",
+      "secundaria": "#A8842C",
+      "suave": "#C25E33"
+    },
+    "alternativa": {
+      "primaria": "#EBD9B4",
+      "secundaria": "#D3A976",
+      "suave": "#E09A6E"
+    }
+  },
+  "glifo": "diamond",
+  "variacoesPorNicho": 50
+}

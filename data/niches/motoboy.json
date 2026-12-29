@@ -1,0 +1,30 @@
+{
+  "id": "motoboy",
+  "pastaPack": "motoboy",
+  "palavras": [
+    "Entrega Vermelha",
+    "Marinho Asfalto",
+    "Escuro Âmbar",
+    "Cinza Urbano",
+    "Verde Sinal",
+    "Laranja Expressa",
+    "Preto Velocidade",
+    "Rota Certa",
+    "Entrega Express",
+    "Baú & Pressa"
+  ],
+  "coresPack": {
+    "principal": {
+      "primaria": "#D92B1F",
+      "secundaria": "#1D3557",
+      "suave": "#F2A007"
+    },
+    "alternativa": {
+      "primaria": "#F28C6B",
+      "secundaria": "#7FB8EC",
+      "suave": "#F2A007"
+    }
+  },
+  "glifo": "bolt",
+  "variacoesPorNicho": 50
+}
