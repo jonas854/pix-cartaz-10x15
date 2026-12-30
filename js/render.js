@@ -136,8 +136,11 @@
     return w;
   }
   function drawTrackedText(ctx, text, x, y, tracking) {
+    /* Com letterSpacing, o Canvas inclui o espaco apos o ultimo glifo ao
+       centralizar; compensar metade do tracking recentraliza o texto real. */
+    var drawX = x - (tracking && ctx.textAlign === 'center' ? tracking / 2 : 0);
     setTracking(ctx, tracking);
-    ctx.fillText(text, x, y);
+    ctx.fillText(text, drawX, y);
     setTracking(ctx, 0);
   }
 
@@ -652,13 +655,15 @@
       roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 40); ctx.fill();
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       strokeCard(ctx, cardX + 6, cardY + 6, cardSize - 12, 35, theme.accent, 8);
-      /* Selo no canto superior direito do card (fora da area do QR). */
-      var sx = cardX + cardSize, sy = cardY;
+      /* Selo FORA do canto superior direito, na diagonal e com folga real:
+         nunca centrado sobre a borda/canto arredondado do card. */
+      var sr = 26, sgap = 14;
+      var sx = cardX + cardSize + sgap + sr, sy = cardY - sgap - sr;
       ctx.fillStyle = theme.accent;
-      ctx.beginPath(); ctx.arc(sx, sy, 32, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(sx, sy, 24, 0, Math.PI * 2); ctx.stroke();
-      diamond(ctx, sx, sy, 11, '#FFFFFF', 1);
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(sx, sy, sr - 8, 0, Math.PI * 2); ctx.stroke();
+      diamond(ctx, sx, sy, 9, '#FFFFFF', 1);
       ctx.restore();
     } else if (model === 'cantos-marcados') {
       ctx.shadowColor = 'rgba(0,0,0,0.18)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 7;
@@ -694,7 +699,10 @@
       roundRectPath(ctx, cardX, cardY, cardSize, cardSize, 36); ctx.fill();
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       strokeCard(ctx, cardX + 8, cardY + 8, cardSize - 16, 30, theme.accent, 6);
-      /* Badge PIX centrado na borda superior (acima da quiet zone). */
+      /* Badge PIX centrado na borda superior (acima da quiet zone), com
+         halo branco de 6 px separando o preenchimento do filete do card. */
+      ctx.fillStyle = '#FFFFFF';
+      roundRectPath(ctx, W / 2 - 84, cardY - 28, 168, 56, 28); ctx.fill();
       ctx.fillStyle = theme.accent;
       roundRectPath(ctx, W / 2 - 78, cardY - 22, 156, 44, 22); ctx.fill();
       ctx.fillStyle = '#FFFFFF';
@@ -728,14 +736,16 @@
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       strokeCard(ctx, cardX + 6, cardY + 6, cardSize - 12, 32, theme.accent, 7);
       ctx.restore();
-      /* Selo redondo no canto inferior direito do card (fora da quiet zone). */
-      var rcx = cardX + cardSize, rcy = cardY + cardSize;
+      /* Selo redondo FORA do canto inferior direito, na diagonal e com
+         folga real do card (nunca centrado sobre o canto arredondado). */
+      var rr = 28, rgap = 12;
+      var rcx = cardX + cardSize + rgap + rr, rcy = cardY + cardSize + rgap + rr;
       ctx.save();
       ctx.fillStyle = theme.accent;
-      ctx.beginPath(); ctx.arc(rcx, rcy, 36, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(rcx, rcy, 27, 0, Math.PI * 2); ctx.stroke();
-      diamond(ctx, rcx, rcy, 13, '#FFFFFF', 1);
+      ctx.beginPath(); ctx.arc(rcx, rcy, rr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(rcx, rcy, rr - 8, 0, Math.PI * 2); ctx.stroke();
+      diamond(ctx, rcx, rcy, 10, '#FFFFFF', 1);
       ctx.restore();
     } else if (model === 'faixa-inferior') {
       ctx.shadowColor = 'rgba(0,0,0,0.20)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 8;
@@ -772,17 +782,20 @@
     return model;
   }
 
-  /* Decoracao pos-QR que outras molduras pedem (selo na borda, sem tocar a quiet zone). */
+  /* Decoracao pos-QR que outras molduras pedem (selo na borda, sem tocar a quiet zone).
+     Halo branco de 8 px entre o preenchimento e o filete do card: folga real. */
   function drawQrPost(ctx, modelId, theme, cardX, cardY, cardSize) {
     if (findQrModel(modelId).id !== 'cantos-selo') return;
     var cx = cardX + cardSize / 2, cy = cardY + cardSize;
     ctx.save();
-    ctx.fillStyle = theme.accent;
-    ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 19px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = theme.accent;
+    ctx.beginPath(); ctx.arc(cx, cy, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 18px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('PIX', cx, cy + 1);
     ctx.restore();
   }
@@ -936,33 +949,43 @@
       faixaTopo: raw['faixa-topo'] || raw.faixatopo,
       cantoInf: raw.cantoinf || raw.cantoInf
     };
-    /* canto superior esquerdo (cantoneira) */
-    if (allowed.corner) info.any = drawPackLayer(ctx, pack.corner, 20, 20, 300, 300, 0.55) || info.any;
-    /* motivo no canto inferior direito, espelhado */
+    /* Todas as posicoes ficam DENTRO da margem segura (SAFE..W-SAFE x SAFE..H-SAFE):
+       nenhum PNG cruza as molduras externas (< SAFE) nem e cortado pela borda de 10x15.
+       O clip no retangulo seguro e a garantia extra contra desenhos que vazam do PNG. */
+    ctx.save();
+    if (typeof ctx.rect === 'function' && typeof ctx.clip === 'function') {
+      ctx.beginPath();
+      ctx.rect(SAFE, SAFE, W - SAFE * 2, H - SAFE * 2);
+      ctx.clip();
+    }
+    /* canto superior esquerdo (cantoneira), encostando na margem segura */
+    if (allowed.corner) info.any = drawPackLayer(ctx, pack.corner, SAFE, SAFE, 300, 300, 0.55) || info.any;
+    /* motivo no canto inferior direito, espelhado, terminando na margem segura */
     if (allowed.motif && packImageReady(pack.motif)) {
       ctx.save();
-      ctx.translate(W - 24, H - 24);
+      ctx.translate(W - SAFE, H - SAFE);
       ctx.scale(-1, -1);
       ctx.globalAlpha = 0.50;
       ctx.drawImage(pack.motif, 0, 0, 330, 330);
       ctx.restore();
       info.any = true;
     }
-    /* divisoria entre o titulo e o QR (substitui o filete em Canvas) */
+    /* divisoria entre o titulo e o QR, terminando 8 px acima do card (cardY=500) */
     if (allowed.divider) {
-      info.divider = drawPackLayer(ctx, pack.divider, Math.round(W / 2 - 310), 456, 620, 45, 0.95);
+      info.divider = drawPackLayer(ctx, pack.divider, Math.round(W / 2 - 310), 447, 620, 45, 0.95);
       info.any = info.divider || info.any;
     }
-    /* selo discreto no rodape, canto direito */
-    if (allowed.seal) info.any = drawPackLayer(ctx, pack.seal, W - SAFE - 92, H - SAFE - 92, 92, 92, 0.70) || info.any;
-    /* detalhe tematico no canto superior direito */
-    if (allowed.detalhe) info.any = drawPackLayer(ctx, pack.detalhe, W - 234, 20, 210, 210, 0.55) || info.any;
-    /* faixa padronizada na faixa inferior (acima da borda do rodape) */
-    if (allowed.faixa) info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - 190, 900, 130, 0.50) || info.any;
-    /* faixa superior do pack (nichos prioritarios) */
-    if (allowed.faixaTopo) info.any = drawPackLayer(ctx, pack.faixaTopo, Math.round(W / 2 - 450), 6, 900, 99, 0.50) || info.any;
+    /* selo discreto no rodape, canto direito, com 8 px de folga da margem segura */
+    if (allowed.seal) info.any = drawPackLayer(ctx, pack.seal, W - SAFE - 100, H - SAFE - 100, 92, 92, 0.70) || info.any;
+    /* detalhe tematico no canto superior direito, dentro da margem segura */
+    if (allowed.detalhe) info.any = drawPackLayer(ctx, pack.detalhe, W - SAFE - 200, SAFE, 200, 200, 0.55) || info.any;
+    /* faixa padronizada na faixa inferior, terminando na margem segura */
+    if (allowed.faixa) info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - SAFE - 110, 900, 110, 0.50) || info.any;
+    /* faixa superior do pack (nichos prioritarios), abaixo da margem segura e acima do titulo */
+    if (allowed.faixaTopo) info.any = drawPackLayer(ctx, pack.faixaTopo, Math.round(W / 2 - 450), SAFE, 900, 72, 0.50) || info.any;
     /* cantoneira inferior (PNG ja espelhado no arquivo) no canto inferior direito */
-    if (allowed.cantoInf) info.any = drawPackLayer(ctx, pack.cantoInf, W - 320, H - 320, 300, 300, 0.50) || info.any;
+    if (allowed.cantoInf) info.any = drawPackLayer(ctx, pack.cantoInf, W - SAFE - 300, H - SAFE - 300, 300, 300, 0.50) || info.any;
+    ctx.restore();
     return info;
   }
 
@@ -992,7 +1015,10 @@
       drawOrnament(ctx, theme);
     }
 
-    /* Cabecalho / titulo: seis composicoes distintas, sem sobrepor icone e texto. */
+    /* Cabecalho / titulo: seis composicoes distintas, sem sobrepor icone e texto.
+       Os cabecalhos fazem save/restore e restauram o textAlign anterior; fixar
+       'center' aqui (e de novo no rodape) impede texto vazando alinhado a esquerda. */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; setTracking(ctx, 0);
     var headerId = drawHeader(ctx, state, theme, bodyFont);
     if (findPanelStyle(state.panelStyle).id === 'moldura-poster-tag') {
       drawPosterTag(ctx, theme, headerId);
@@ -1029,27 +1055,44 @@
     drawQrPost(ctx, qrModel, theme, cardX, cardY, cardSize);
     if (qrInfo) qrInfo.model = qrModel;
 
-    /* Rodape: chave em destaque, titular e selo discreto do banco (sem cor de marca). */
+    /* Rodape: chave em destaque, titular e selo discreto do banco (sem cor de marca).
+       Reset explicito de alinhamento/tracking: molduras e cabecalhos usam
+       save/restore e podem deixar o contexto em 'left' — sem isto o texto
+       do rodape comeca em W/2 e vaza para fora da pilula (bug dos prints). */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; setTracking(ctx, 0);
     var y = cardY + cardSize + 78;
+    var footerLabel = state.amountLabel ? ('CHAVE PIX  •  ' + state.amountLabel) : 'CHAVE PIX';
     ctx.fillStyle = theme.sub;
-    ctx.font = '700 34px ' + bodyFont;
-    try { ctx.letterSpacing = '8px'; } catch (e) {}
-    ctx.fillText(state.amountLabel ? ('CHAVE PIX  •  ' + state.amountLabel) : 'CHAVE PIX', W / 2, y);
-    try { ctx.letterSpacing = '0px'; } catch (e) {}
+    fitFont(ctx, footerLabel, W - SAFE * 2 - 80, 34, '700', bodyFont);
+    ctx.fillText(footerLabel, W / 2, y);
 
+    /* Chave dentro da pilula: largura medida, fonte reduzida ate caber e
+       pilula limitada a margem segura — o texto nunca escapa nem encosta nas bordas. */
     var keyText = state.displayKey || '—';
-    var keySize = fitFont(ctx, keyText, qrBox + 120, 62, '800', bodyFont);
-    var keyWidth = ctx.measureText(keyText).width + 72;
+    var keyPadX = 36;
+    var maxKeyWidth = W - SAFE * 2 - 32;
+    var keySize = fitFont(ctx, keyText, maxKeyWidth - keyPadX * 2, 62, '800', bodyFont);
+    var keyTextW = ctx.measureText(keyText).width;
+    while (keyTextW > maxKeyWidth - keyPadX * 2 && keySize > 12) {
+      keySize -= 1;
+      ctx.font = '800 ' + keySize + 'px ' + bodyFont;
+      keyTextW = ctx.measureText(keyText).width;
+    }
+    var keyWidth = Math.min(maxKeyWidth, keyTextW + keyPadX * 2);
     var keyHeight = keySize + 44;
+    var keyX = Math.round(W / 2 - keyWidth / 2);
+    var keyY = Math.round(y + 34);
     ctx.fillStyle = theme.pillBg;
-    roundRectPath(ctx, Math.round(W / 2 - keyWidth / 2), Math.round(y + 34), Math.round(keyWidth), keyHeight, 22);
+    roundRectPath(ctx, keyX, keyY, Math.round(keyWidth), keyHeight, 22);
     ctx.fill();
     ctx.fillStyle = theme.pillText;
     ctx.font = '800 ' + keySize + 'px ' + bodyFont;
-    ctx.fillText(keyText, W / 2, y + 34 + keyHeight / 2 + 2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(keyText, W / 2, keyY + keyHeight / 2 + 2);
 
     var infoY = y + 34 + keyHeight + 52;
     ctx.fillStyle = theme.ink;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var nameText = (state.holderName || '').trim();
     if (nameText) {
       fitFont(ctx, nameText, W - SAFE * 2 - 40, 46, '700', bodyFont);
@@ -1071,6 +1114,7 @@
         ctx.restore();
         ctx.fillStyle = theme.bankText;
         ctx.font = '700 ' + bankSize + 'px ' + bodyFont;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(bankText, W / 2, bankY + bankHeight / 2 + 1);
       }
     }

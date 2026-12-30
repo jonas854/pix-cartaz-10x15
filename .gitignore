@@ -22,3 +22,6 @@ node_modules/
 # no commit publico (podem conter nomes/telefones de templates de clientes).
 # Os packs publicados ficam em assets/niche-packs/ (estes sim sao versionados).
 assets/refs/
+
+# Prints de referencia locais (capturas de tela do usuario; nunca versionar)
+print/
