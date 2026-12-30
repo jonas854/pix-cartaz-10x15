@@ -6,6 +6,32 @@
 
   var W = 1181, H = 1772, SAFE = 64;
 
+  var HEADER_STYLES = global.HEADER_STYLES || global.HEADER_CATALOG || [
+    { id: 'classico-alinhado', label: 'Clássico Alinhado' },
+    { id: 'faixa-banner', label: 'Faixa / Banner Superior' },
+    { id: 'selo-badge', label: 'Selo / Badge Central' },
+    { id: 'lateral-assimetrico', label: 'Lateral / Assimétrico' },
+    { id: 'minimalista-tipografico', label: 'Minimalista Tipográfico' },
+    { id: 'editorial-duas-linhas', label: 'Editorial / Duas Linhas' }
+  ];
+
+  var PACK_MODES = global.PACK_MODES || global.PACK_MODE_CATALOG || [
+    { id: 'nenhum', label: 'Nenhum' },
+    { id: 'cantos', label: 'Só cantos' },
+    { id: 'divisoria', label: 'Só divisória' },
+    { id: 'completo', label: 'Completo' }
+  ];
+
+  function findHeaderStyle(id) {
+    for (var i = 0; i < HEADER_STYLES.length; i++) if (HEADER_STYLES[i].id === id) return HEADER_STYLES[i];
+    return HEADER_STYLES[0];
+  }
+
+  function findPackMode(id) {
+    for (var i = 0; i < PACK_MODES.length; i++) if (PACK_MODES[i].id === id) return PACK_MODES[i];
+    return PACK_MODES[PACK_MODES.length - 1];
+  }
+
   function roundRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function') { ctx.roundRect(x, y, w, h, r); return; }
@@ -72,6 +98,292 @@
     ctx.quadraticCurveTo(cx, cy, cx, cy + s); ctx.quadraticCurveTo(cx, cy, cx - s, cy);
     ctx.quadraticCurveTo(cx, cy, cx, cy - s); ctx.closePath(); ctx.fill();
     ctx.restore();
+  }
+
+  /* --- utilitarios de cor/texto e cabecalhos --- */
+  function parseHexColor(hex) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function mixHex(a, b, amount) {
+    if (global.PRESETS && typeof PRESETS.mixColor === 'function') return PRESETS.mixColor(a, b, amount);
+    var ca = parseHexColor(a), cb = parseHexColor(b);
+    var t = Math.max(0, Math.min(1, amount));
+    function p(v) { return Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0'); }
+    return '#' + p(ca[0] + (cb[0] - ca[0]) * t) +
+      p(ca[1] + (cb[1] - ca[1]) * t) + p(ca[2] + (cb[2] - ca[2]) * t);
+  }
+  function luminanceHex(hex) {
+    if (global.PRESETS && typeof PRESETS.luminance === 'function') return PRESETS.luminance(hex);
+    var c = parseHexColor(hex).map(function (v) {
+      v = v / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function readableText(bg) {
+    return luminanceHex(bg) < 0.42 ? '#FFFFFF' : '#161616';
+  }
+  function setTracking(ctx, px) {
+    try { ctx.letterSpacing = (px || 0) + 'px'; } catch (e) { /* navegadores sem suporte ignoram */ }
+  }
+  function trackedWidth(ctx, text, tracking) {
+    setTracking(ctx, tracking);
+    var w = ctx.measureText(text).width;
+    setTracking(ctx, 0);
+    return w;
+  }
+  function drawTrackedText(ctx, text, x, y, tracking) {
+    setTracking(ctx, tracking);
+    ctx.fillText(text, x, y);
+    setTracking(ctx, 0);
+  }
+
+  /* Icone geometrico do Pix: 2x2 losangos com folga real em torno do centro. */
+  function pixMarkSize(unit) { return 2 * (unit * 1.35 + unit); }
+  function drawPixMark(ctx, cx, cy, unit, color, alpha) {
+    var gx = unit * 1.35, gy = unit * 1.35;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) {
+      diamond(ctx, cx + s[0] * gx, cy + s[1] * gy, unit, color, alpha);
+    });
+  }
+
+  function drawTagline(ctx, text, x, y, theme, bodyFont, baseSize, align) {
+    var family = theme.serifTitle ? "Georgia, 'Times New Roman', serif" : bodyFont;
+    var label = text || 'Aponte a câmera e pague';
+    ctx.save();
+    fitFont(ctx, label, W - SAFE * 2 - 80, baseSize || 34, 'italic 400', family);
+    ctx.fillStyle = theme.sub;
+    ctx.textAlign = align || 'center';
+    ctx.textBaseline = 'middle';
+    setTracking(ctx, 0);
+    ctx.fillText(label, x, y);
+    ctx.restore();
+  }
+
+  function drawHeaderClassic(ctx, state, theme, bodyFont) {
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var pixSize = fitFont(ctx, 'PIX', 500, 184, '900', theme.displayFont);
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 0);
+    var pixW = ctx.measureText('PIX').width;
+    var pagueSize = 44, pagueTrack = 10;
+    ctx.font = '700 ' + pagueSize + 'px ' + bodyFont;
+    var pagueW = trackedWidth(ctx, 'PAGUE COM', pagueTrack);
+    var textW = Math.max(pixW, pagueW);
+    var unit = 18, gap = 36;
+    var iconW = pixMarkSize(unit);
+    var totalW = iconW + gap + textW;
+    var maxTotal = W - SAFE * 2 - 40;
+    if (totalW > maxTotal) {
+      var k = maxTotal / totalW;
+      unit *= k; gap *= k; textW *= k;
+      iconW = pixMarkSize(unit); totalW = iconW + gap + textW;
+    }
+    var left = (W - totalW) / 2;
+    var iconCx = left + iconW / 2;
+    var textCx = left + iconW + gap + textW / 2;
+    drawPixMark(ctx, iconCx, 238, unit, theme.accent, 1);
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 ' + pagueSize + 'px ' + bodyFont;
+    drawTrackedText(ctx, 'PAGUE COM', textCx, 156, pagueTrack);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 0);
+    ctx.fillText('PIX', textCx, 272);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, W / 2, 424, theme, bodyFont, 34);
+  }
+
+  function drawHeaderBanner(ctx, state, theme, bodyFont) {
+    ctx.save();
+    var bandH = 300;
+    var start = mixHex(theme.accent, '#141414', 0.50);
+    var end = mixHex(theme.accent, '#141414', 0.74);
+    var grad = ctx.createLinearGradient(0, 0, 0, bandH);
+    grad.addColorStop(0, start); grad.addColorStop(1, end);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, bandH);
+    ctx.fillStyle = theme.accentSoft; ctx.globalAlpha = 0.9;
+    ctx.fillRect(0, bandH - 8, W, 8);
+    ctx.globalAlpha = 1;
+    var fg = readableText(start);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = fg;
+    fitFont(ctx, 'PAGUE COM', W - SAFE * 2 - 140, 38, '700', bodyFont);
+    drawTrackedText(ctx, 'PAGUE COM', W / 2, 140, 12);
+    var pixSize = fitFont(ctx, 'PIX', W - SAFE * 2 - 260, 128, '900', theme.displayFont);
+    ctx.fillStyle = fg;
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 0);
+    ctx.fillText('PIX', W / 2, 226);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, W / 2, 376, theme, bodyFont, 34);
+  }
+
+  function drawHeaderBadge(ctx, state, theme, bodyFont) {
+    ctx.save();
+    var badgeW = 820, badgeH = 236;
+    var badgeX = (W - badgeW) / 2, badgeY = 116;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.10)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.fillStyle = theme.card || '#FFFFFF';
+    roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = theme.accent; ctx.lineWidth = 4;
+    roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2); ctx.stroke();
+    ctx.strokeStyle = theme.accentSoft; ctx.lineWidth = 2; ctx.globalAlpha = 0.85;
+    roundRectPath(ctx, badgeX + 12, badgeY + 12, badgeW - 24, badgeH - 24, (badgeH - 24) / 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = theme.ink;
+    fitFont(ctx, 'PAGUE COM', badgeW - 140, 38, '700', bodyFont);
+    drawTrackedText(ctx, 'PAGUE COM', W / 2, badgeY + 82, 11);
+    var pixSize = fitFont(ctx, 'PIX', badgeW - 260, 118, '900', theme.displayFont);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 4);
+    ctx.fillText('PIX', W / 2, badgeY + 164);
+    setTracking(ctx, 0);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, W / 2, 424, theme, bodyFont, 34);
+  }
+
+  function drawHeaderLateral(ctx, state, theme, bodyFont) {
+    ctx.save();
+    var wmCx = W - SAFE - 140;
+    drawPixMark(ctx, wmCx, 228, 56, theme.accent, 0.20);
+    var x = SAFE + 36;
+    ctx.strokeStyle = theme.accent; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(SAFE, 142); ctx.lineTo(SAFE, 300); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 40px ' + bodyFont;
+    drawTrackedText(ctx, 'PAGUE COM', x, 150, 11);
+    var pixSize = fitFont(ctx, 'PIX', 560, 178, '900', theme.displayFont);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 0);
+    ctx.fillText('PIX', x - 4, 262);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, x, 398, theme, bodyFont, 32, 'left');
+  }
+
+  function drawHeaderMinimal(ctx, state, theme, bodyFont) {
+    ctx.save();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = theme.ink;
+    fitFont(ctx, 'PAGUE COM', W - SAFE * 2 - 160, 36, '400', bodyFont);
+    drawTrackedText(ctx, 'PAGUE COM', W / 2, 190, 16);
+    var pixSize = fitFont(ctx, 'PIX', W - SAFE * 2 - 300, 200, '900', theme.displayFont);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 ' + pixSize + 'px ' + theme.displayFont;
+    setTracking(ctx, 0);
+    ctx.fillText('PIX', W / 2, 305);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, W / 2, 418, theme, bodyFont, 32);
+  }
+
+  function drawHeaderEditorial(ctx, state, theme, bodyFont) {
+    ctx.save();
+    var ruleW = 620;
+    var rx1 = W / 2 - ruleW / 2, rx2 = W / 2 + ruleW / 2;
+    ctx.strokeStyle = theme.accent; ctx.lineWidth = 2; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(rx1, 142); ctx.lineTo(rx2, 142); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rx1, 372); ctx.lineTo(rx2, 372); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 40px ' + bodyFont;
+    drawTrackedText(ctx, 'PAGUE COM', W / 2, 202, 14);
+    var family = theme.serifTitle ? "Georgia, 'Times New Roman', serif" : theme.displayFont;
+    var pixSize = fitFont(ctx, 'PIX', W - SAFE * 2 - 300, 136, '900', family);
+    ctx.fillStyle = theme.accent;
+    ctx.font = '900 ' + pixSize + 'px ' + family;
+    setTracking(ctx, 4);
+    ctx.fillText('PIX', W / 2, 296);
+    setTracking(ctx, 0);
+    ctx.restore();
+    drawTagline(ctx, state.tagline, W / 2, 425, theme, bodyFont, 32);
+  }
+
+  function drawHeader(ctx, state, theme, bodyFont) {
+    var headerId = findHeaderStyle(state && state.headerStyle).id;
+    if (headerId === 'faixa-banner') drawHeaderBanner(ctx, state, theme, bodyFont);
+    else if (headerId === 'selo-badge') drawHeaderBadge(ctx, state, theme, bodyFont);
+    else if (headerId === 'lateral-assimetrico') drawHeaderLateral(ctx, state, theme, bodyFont);
+    else if (headerId === 'minimalista-tipografico') drawHeaderMinimal(ctx, state, theme, bodyFont);
+    else if (headerId === 'editorial-duas-linhas') drawHeaderEditorial(ctx, state, theme, bodyFont);
+    else drawHeaderClassic(ctx, state, theme, bodyFont);
+    return headerId;
+  }
+
+  function drawPosterTag(ctx, theme, headerId) {
+    var tagW = 210, tagH = 36;
+    var x = W / 2 - tagW / 2, y = SAFE;
+    var onBanner = headerId === 'faixa-banner';
+    var bg = onBanner ? (theme.card || '#FFFFFF') : theme.accent;
+    var fg = onBanner ? theme.ink : readableText(bg);
+    ctx.save();
+    ctx.fillStyle = bg;
+    roundRectPath(ctx, x, y, tagW, tagH, tagH / 2); ctx.fill();
+    if (onBanner) {
+      ctx.strokeStyle = theme.accent; ctx.lineWidth = 2;
+      roundRectPath(ctx, x + 1, y + 1, tagW - 2, tagH - 2, (tagH - 2) / 2); ctx.stroke();
+    }
+    ctx.fillStyle = fg;
+    ctx.font = '800 21px Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    setTracking(ctx, 0);
+    ctx.fillText('PIX • 10×15', W / 2, y + tagH / 2 + 1);
+    ctx.restore();
+  }
+
+  /* --- plano de enfeites: posicoes do pack + supressoes por cabecalho --- */
+  var PACK_GROUPS = {
+    completo: ['corner', 'motif', 'divider', 'seal', 'detalhe', 'faixa', 'faixaTopo', 'cantoInf'],
+    cantos: ['corner', 'motif', 'detalhe', 'cantoInf'],
+    divisoria: ['divider'],
+    nenhum: []
+  };
+
+  function packSuppressedFor(headerId, state) {
+    var suppressed = {};
+    if (headerId === 'minimalista-tipografico') {
+      ['corner', 'motif', 'seal', 'detalhe', 'faixa', 'faixaTopo', 'cantoInf'].forEach(function (k) {
+        suppressed[k] = true;
+      });
+    } else if (headerId === 'faixa-banner' || headerId === 'selo-badge' ||
+               headerId === 'lateral-assimetrico' || headerId === 'editorial-duas-linhas') {
+      ['corner', 'detalhe', 'faixaTopo'].forEach(function (k) { suppressed[k] = true; });
+    }
+    if (state && findPanelStyle(state.panelStyle).id === 'moldura-poster-tag') {
+      suppressed.faixaTopo = true;
+    }
+    return suppressed;
+  }
+
+  function decorPlan(state) {
+    var mode = findPackMode(state && state.packMode).id;
+    var headerId = findHeaderStyle(state && state.headerStyle).id;
+    var suppressed = packSuppressedFor(headerId, state);
+    var allowed = {};
+    (PACK_GROUPS[mode] || PACK_GROUPS.completo).forEach(function (k) {
+      if (!suppressed[k]) allowed[k] = true;
+    });
+    var cleanHeader = headerId === 'minimalista-tipografico' ||
+      headerId === 'lateral-assimetrico' || headerId === 'editorial-duas-linhas';
+    return {
+      mode: mode,
+      headerId: headerId,
+      suppressed: suppressed,
+      allowed: allowed,
+      allowOrnament: mode === 'completo' && !cleanHeader,
+      allowDivider: (mode === 'divisoria' || mode === 'completo') && !suppressed.divider
+    };
   }
 
   function drawOrnament(ctx, theme) {
@@ -240,11 +552,8 @@
       roundRectPath(ctx, 26, 26, W - 52, H - 52, 10); ctx.stroke();
       ctx.strokeStyle = theme.accent; ctx.lineWidth = 3;
       roundRectPath(ctx, 44, 44, W - 88, H - 88, 8); ctx.stroke();
-      ctx.fillStyle = theme.accent;
-      roundRectPath(ctx, W / 2 - 105, 8, 210, 36, 18); ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 21px Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('PIX • 10×15', W / 2, 27);
+      /* O selo "PIX • 10x15" e desenhado depois do pack/cabecalho, na margem segura do topo
+         (drawPosterTag), para nao ser coberto por ícones/faixas da borda. */
     }
     ctx.restore();
   }
@@ -596,9 +905,24 @@
     return true;
   }
 
-  /* Camadas do pack colorido do nicho. Retorna { divider, any }:
-     any=true quando qualquer PNG do pack foi desenhado (desliga o procedural). */
+  function hasPackImages(state) {
+    var raw = (state && state.packImages) || {};
+    var keys = Object.keys(raw);
+    for (var i = 0; i < keys.length; i++) if (packImageReady(raw[keys[i]])) return true;
+    return false;
+  }
+
+  /* Camadas do pack colorido do nicho. Retorna { divider, any, mode, allowOrnament, allowDivider }:
+     any=true quando qualquer PNG do pack foi desenhado; o modo (nenhum/cantos/divisoria/completo)
+     e o cabecalho filtram quais posicoes entram, sem amarrar todos os enfeites juntos. */
   function drawPackLayers(ctx, state, theme) {
+    var plan = decorPlan(state);
+    var info = {
+      divider: false, any: false, mode: plan.mode,
+      allowOrnament: plan.allowOrnament, allowDivider: plan.allowDivider
+    };
+    var allowed = plan.allowed;
+    if (!Object.keys(allowed).length) return info;
     /* app.js guarda as imagens pelo `tipo` do manifest (pt-BR); aceita tambem
        as chaves antigas em ingles para compatibilidade. */
     var raw = state.packImages || {};
@@ -612,11 +936,10 @@
       faixaTopo: raw['faixa-topo'] || raw.faixatopo,
       cantoInf: raw.cantoinf || raw.cantoInf
     };
-    var info = { divider: false, any: false };
     /* canto superior esquerdo (cantoneira) */
-    info.any = drawPackLayer(ctx, pack.corner, 20, 20, 300, 300, 0.55) || info.any;
+    if (allowed.corner) info.any = drawPackLayer(ctx, pack.corner, 20, 20, 300, 300, 0.55) || info.any;
     /* motivo no canto inferior direito, espelhado */
-    if (packImageReady(pack.motif)) {
+    if (allowed.motif && packImageReady(pack.motif)) {
       ctx.save();
       ctx.translate(W - 24, H - 24);
       ctx.scale(-1, -1);
@@ -626,18 +949,20 @@
       info.any = true;
     }
     /* divisoria entre o titulo e o QR (substitui o filete em Canvas) */
-    info.divider = drawPackLayer(ctx, pack.divider, Math.round(W / 2 - 310), 456, 620, 45, 0.95);
-    info.any = info.divider || info.any;
+    if (allowed.divider) {
+      info.divider = drawPackLayer(ctx, pack.divider, Math.round(W / 2 - 310), 456, 620, 45, 0.95);
+      info.any = info.divider || info.any;
+    }
     /* selo discreto no rodape, canto direito */
-    info.any = drawPackLayer(ctx, pack.seal, W - SAFE - 92, H - SAFE - 92, 92, 92, 0.70) || info.any;
+    if (allowed.seal) info.any = drawPackLayer(ctx, pack.seal, W - SAFE - 92, H - SAFE - 92, 92, 92, 0.70) || info.any;
     /* detalhe tematico no canto superior direito */
-    info.any = drawPackLayer(ctx, pack.detalhe, W - 234, 20, 210, 210, 0.55) || info.any;
+    if (allowed.detalhe) info.any = drawPackLayer(ctx, pack.detalhe, W - 234, 20, 210, 210, 0.55) || info.any;
     /* faixa padronizada na faixa inferior (acima da borda do rodape) */
-    info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - 190, 900, 130, 0.50) || info.any;
+    if (allowed.faixa) info.any = drawPackLayer(ctx, pack.faixa, Math.round(W / 2 - 450), H - 190, 900, 130, 0.50) || info.any;
     /* faixa superior do pack (nichos prioritarios) */
-    info.any = drawPackLayer(ctx, pack.faixaTopo, Math.round(W / 2 - 450), 6, 900, 99, 0.50) || info.any;
+    if (allowed.faixaTopo) info.any = drawPackLayer(ctx, pack.faixaTopo, Math.round(W / 2 - 450), 6, 900, 99, 0.50) || info.any;
     /* cantoneira inferior (PNG ja espelhado no arquivo) no canto inferior direito */
-    info.any = drawPackLayer(ctx, pack.cantoInf, W - 320, H - 320, 300, 300, 0.50) || info.any;
+    if (allowed.cantoInf) info.any = drawPackLayer(ctx, pack.cantoInf, W - 320, H - 320, 300, 300, 0.50) || info.any;
     return info;
   }
 
@@ -659,34 +984,22 @@
     drawPanelStyle(ctx, state.panelStyle, theme);
 
     /* Pack colorido do nicho e a decoracao principal; o ornamento procedural
-       do Canvas so entra como fallback sem pack (ausente/desativado). */
+       do Canvas so entra como fallback sem pack (ausente/desativado). O modo
+       de pack e o estilo de cabecalho decidem quais posicoes aparecem. */
+    var plan = decorPlan(state);
     var packInfo = drawPackLayers(ctx, state, theme);
-    if (!packInfo.any) drawOrnament(ctx, theme);
+    if (packInfo.allowOrnament && !packInfo.any && !hasPackImages(state)) {
+      drawOrnament(ctx, theme);
+    }
 
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    /* Cabecalho / titulo: seis composicoes distintas, sem sobrepor icone e texto. */
+    var headerId = drawHeader(ctx, state, theme, bodyFont);
+    if (findPanelStyle(state.panelStyle).id === 'moldura-poster-tag') {
+      drawPosterTag(ctx, theme, headerId);
+    }
 
-    /* Cabecalho: losangos proprios + PAGUE COM / PIX (logica das refs, sem o logo de terceiros). */
-    var dx = W / 2 - 118;
-    [[-34, -20], [0, -20], [-34, 14], [0, 14]].forEach(function (p) {
-      diamond(ctx, dx + p[0] + 30, 128 + p[1], 17, theme.accent, 1);
-    });
-
-    ctx.fillStyle = theme.ink;
-    ctx.font = '400 54px ' + bodyFont;
-    try { ctx.letterSpacing = '14px'; } catch (e) { /* navegadores sem suporte ignoram */ }
-    ctx.fillText('PAGUE COM', W / 2 + 52, 168);
-    try { ctx.letterSpacing = '0px'; } catch (e) {}
-
-    fitFont(ctx, 'PIX', W - SAFE * 2 - 120, 210, '900', theme.displayFont);
-    ctx.fillStyle = theme.accent;
-    ctx.fillText('PIX', W / 2, 300);
-
-    ctx.fillStyle = theme.sub;
-    ctx.font = 'italic 400 36px ' + (theme.serifTitle ? "Georgia, serif" : bodyFont);
-    ctx.fillText(state.tagline || 'Aponte a câmera e pague', W / 2, 440);
-
-    if (theme.headerDivider && !packInfo.divider) {
-      /* Filete com losango central (refs novas): separa o titulo do QR sem tocar o card. */
+    if (plan.allowDivider && !packInfo.divider) {
+      /* Filete com losango central: separa o titulo do QR sem tocar o card. */
       ctx.save();
       ctx.strokeStyle = theme.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(W / 2 - 270, 478); ctx.lineTo(W / 2 - 26, 478); ctx.stroke();
@@ -833,6 +1146,10 @@
     findQrModel: findQrModel,
     PANEL_STYLES: PANEL_STYLES,
     findPanelStyle: findPanelStyle,
+    HEADER_STYLES: HEADER_STYLES,
+    findHeaderStyle: findHeaderStyle,
+    PACK_MODES: PACK_MODES,
+    findPackMode: findPackMode,
     drawPanelStyle: drawPanelStyle,
     drawPoster: drawPoster,
     createPosterCanvas: createPosterCanvas,
@@ -843,6 +1160,9 @@
     _drawQrFrame: drawQrFrame,
     _drawQrPost: drawQrPost,
     _drawPackLayers: drawPackLayers,
+    _drawHeader: drawHeader,
+    _drawPosterTag: drawPosterTag,
+    _decorPlan: decorPlan,
     loadPackManifest: loadPackManifest,
     pickPackEntries: pickPackEntries,
     packFolderForNiche: packFolderForNiche

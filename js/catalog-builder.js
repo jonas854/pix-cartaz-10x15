@@ -1,5 +1,6 @@
 /* Catalogo parametrico: 50 variacoes nomeadas por nicho (deterministico por seed).
-   Combina paleta (presets.js) + painel (layouts-base.js) + QR (qr-frames.js) + pack (manifest).
+   Combina paleta (presets.js) + painel (layouts-base.js) + QR (qr-frames.js) +
+   cabecalho e posicao do pack (header-styles.js) + pack (manifest).
    As palavras-semente vem de ./data/niches/<nicho>.json via loadNicheData(), com
    fallback embutido em window.CATALOG_SEEDS (js/catalog-seeds.js) quando o fetch
    falha (ex.: file://). Nada aqui conhece chave Pix/dados de cliente. */
@@ -19,18 +20,22 @@
     return ['Composição'];
   }
 
-  /* opts: { palettes, panels, qrModels, palavras?, packVariantForTheme? } */
+  /* opts: { palettes, panels, qrModels, headers?, packModes?, palavras?, packVariantForTheme? } */
   function build(nicheId, opts) {
     opts = opts || {};
     var palettes = opts.palettes || [];
     var panels = opts.panels || [{ id: 'classico', label: 'Clássico' }];
     var qrs = opts.qrModels || [{ id: 'classico', label: 'Clássico com Margem' }];
+    var headers = opts.headers || [{ id: 'classico-alinhado', label: 'Clássico Alinhado' }];
+    var packModes = opts.packModes || [{ id: 'completo', label: 'Completo' }];
     var palavras = seedWords(nicheId, opts);
     var out = [];
     for (var i = 0; i < 50; i++) {
       var palette = palettes[i % palettes.length] || { id: '', label: '', bg: '#FFFFFF' };
       var panel = panels[i % panels.length];
       var qr = qrs[(i * 7) % qrs.length];
+      var header = headers[(i * 5 + Math.floor(i / headers.length)) % headers.length];
+      var packMode = packModes[(i * 3 + Math.floor(i / headers.length)) % packModes.length];
       var palavra = palavras[(i * 3) % palavras.length];
       out.push({
         id: nicheId + '-v' + String(i + 1).padStart(2, '0'),
@@ -41,8 +46,12 @@
         paletteLabel: palette.label,
         panelId: panel.id,
         panelLabel: panel.label,
+        headerId: header.id,
+        headerLabel: header.label,
         qrModelId: qr.id,
         qrLabel: qr.label,
+        packModeId: packMode.id,
+        packModeLabel: packMode.label,
         packVariant: (opts.packVariantForTheme ? opts.packVariantForTheme(palette) : 'principal'),
         seed: 1000 + i * 37
       });
@@ -54,7 +63,8 @@
     var q = normalizeText(query).trim();
     if (!q) return list.slice();
     return list.filter(function (v) {
-      var hay = normalizeText(v.nome + ' ' + v.paletteLabel + ' ' + v.panelLabel + ' ' + v.qrLabel + ' ' + v.id);
+      var hay = normalizeText(v.nome + ' ' + v.paletteLabel + ' ' + v.panelLabel + ' ' +
+        (v.headerLabel || '') + ' ' + v.qrLabel + ' ' + (v.packModeLabel || '') + ' ' + v.id);
       return hay.indexOf(q) !== -1;
     });
   }

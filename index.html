@@ -120,10 +120,22 @@
           </div>
 
           <div class="field">
+            <label for="header-style">Cabeçalho / Título</label>
+            <select id="header-style" name="header-style"></select>
+            <p class="hint">Seis estilos de topo. O ícone do Pix e o texto nunca se sobrepõem; cada estilo tem composição própria.</p>
+          </div>
+
+          <div class="field">
             <label class="check-card">
               <input type="checkbox" id="pack-enabled" checked>
               <span><strong>Usar pack decorativo do nicho</strong><small>PNGs coloridos locais em ./assets/niche-packs/ (manifest.json). Desmarque para usar só o desenho em Canvas.</small></span>
             </label>
+          </div>
+
+          <div class="field">
+            <label for="pack-mode">Enfeites do pack / posições</label>
+            <select id="pack-mode" name="pack-mode"></select>
+            <p class="hint">Nenhum, só cantos, só divisória ou completo. Cabeçalhos Minimalista e Editorial escondem enfeites que competiriam com o título.</p>
           </div>
 
           <div class="field">
@@ -215,6 +227,7 @@
   <script src="./js/presets.js"></script>
   <script src="./js/layouts-base.js"></script>
   <script src="./js/qr-frames.js"></script>
+  <script src="./js/header-styles.js"></script>
   <script src="./js/render.js"></script>
   <script src="./assets/niche-packs/manifest.js"></script>
   <script src="./js/catalog-seeds.js"></script>

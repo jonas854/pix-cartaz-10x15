@@ -10,7 +10,7 @@
     customColors: $('custom-colors'),
     customBg: $('custom-bg'), customBg2: $('custom-bg2'), customAccent: $('custom-accent'),
     customInk: $('custom-ink'), customPill: $('custom-pill'), qrModel: $('qr-model'),
-    panelStyle: $('panel-style'),
+    panelStyle: $('panel-style'), headerStyle: $('header-style'), packMode: $('pack-mode'),
     catalogSearch: $('catalog-search'), catalogList: $('catalog-list'), catalogCount: $('catalog-count'),
     packEnabled: $('pack-enabled'),
     city: $('city'), amount: $('amount'), payload: $('payload'), payloadField: $('payload-field'),
@@ -151,6 +151,32 @@
     els.panelStyle.value = selectedId || 'classico';
   }
 
+  function populateHeaderStyles(selectedId) {
+    var headers = (window.Render && Render.HEADER_STYLES) || [
+      { id: 'classico-alinhado', label: 'Clássico Alinhado' }
+    ];
+    els.headerStyle.innerHTML = '';
+    headers.forEach(function (style) {
+      var opt = document.createElement('option');
+      opt.value = style.id; opt.textContent = style.label;
+      els.headerStyle.appendChild(opt);
+    });
+    els.headerStyle.value = selectedId || 'classico-alinhado';
+  }
+
+  function populatePackModes(selectedId) {
+    var modes = (window.Render && Render.PACK_MODES) || [
+      { id: 'completo', label: 'Completo' }
+    ];
+    els.packMode.innerHTML = '';
+    modes.forEach(function (mode) {
+      var opt = document.createElement('option');
+      opt.value = mode.id; opt.textContent = mode.label;
+      els.packMode.appendChild(opt);
+    });
+    els.packMode.value = selectedId || 'completo';
+  }
+
   function posterState() {
     var niche = PRESETS.findNiche(els.niche.value);
     return {
@@ -164,6 +190,8 @@
       qrMode: state.qrMode,
       qrModel: els.qrModel.value,
       panelStyle: els.panelStyle.value,
+      headerStyle: els.headerStyle.value,
+      packMode: els.packMode.value,
       payload: state.payload,
       uploadImage: state.uploadImage,
       packImages: state.packImages
@@ -375,6 +403,8 @@
       palettes: palettesOf(nicheId),
       panels: Render.PANEL_STYLES,
       qrModels: Render.QR_MODELS,
+      headers: Render.HEADER_STYLES,
+      packModes: Render.PACK_MODES,
       palavras: state.catalogPalavras[nicheId],
       packVariantForTheme: PRESETS.packVariantForTheme
     });
@@ -390,6 +420,8 @@
     state.randomVariantId = '';
     els.panelStyle.value = v.panelId;
     els.qrModel.value = v.qrModelId;
+    if (v.headerId) els.headerStyle.value = v.headerId;
+    if (v.packModeId) els.packMode.value = v.packModeId;
     syncVariantUI();
     loadNichePack();
     queueRefresh(false);
@@ -416,7 +448,9 @@
       btn.className = 'catalog-item';
       btn.textContent = v.nome;
       var small = document.createElement('small');
-      small.textContent = v.paletteLabel + ' · ' + v.panelLabel + ' · ' + v.qrLabel;
+      small.textContent = v.paletteLabel + ' · ' + v.panelLabel + ' · ' +
+        (v.headerLabel || 'Cabeçalho') + ' · ' + v.qrLabel +
+        (v.packModeLabel ? ' · ' + v.packModeLabel : '');
       btn.appendChild(small);
       btn.addEventListener('click', function () { applyVariation(v); });
       els.catalogList.appendChild(btn);
@@ -450,6 +484,8 @@
     state.randomVariantId = '';
     if (window.Render && Render.PANEL_STYLES) els.panelStyle.value = pick(Render.PANEL_STYLES).id;
     if (window.Render && Render.QR_MODELS) els.qrModel.value = pick(Render.QR_MODELS).id;
+    if (window.Render && Render.HEADER_STYLES) els.headerStyle.value = pick(Render.HEADER_STYLES).id;
+    if (window.Render && Render.PACK_MODES) els.packMode.value = pick(Render.PACK_MODES).id;
     syncVariantUI();
     loadNichePack();
     queueRefresh(false);
@@ -461,6 +497,8 @@
   });
   els.packEnabled.addEventListener('change', function () { loadNichePack(); });
   els.qrModel.addEventListener('change', function () { queueRefresh(false); });
+  els.headerStyle.addEventListener('change', function () { queueRefresh(false); });
+  els.packMode.addEventListener('change', function () { queueRefresh(false); });
 
   document.querySelectorAll('input[name="qr-mode"]').forEach(function (radio) {
     radio.addEventListener('change', function () {
@@ -556,6 +594,8 @@
     state.randomVariantId = '';
     els.qrModel.value = 'classico';
     els.panelStyle.value = 'classico';
+    els.headerStyle.value = 'classico-alinhado';
+    els.packMode.value = 'completo';
     els.packEnabled.checked = true;
     populateNiches('trancista');
     loadNichePack('trancista');
@@ -586,6 +626,8 @@
 
   populateQrModels('classico');
   populatePanelStyles('classico');
+  populateHeaderStyles('classico-alinhado');
+  populatePackModes('completo');
   populateNiches('trancista');
   loadNichePack('trancista');
   renderCatalogList();

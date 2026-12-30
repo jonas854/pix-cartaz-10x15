@@ -45,6 +45,7 @@ sessão** apaga o estado. Não há envio para servidores.
 ./js/render.js      desenho do cartaz em <canvas>, modelos de QR e exportação PNG
 ./js/layouts-base.js  catálogo de painéis/molduras (12)
 ./js/qr-frames.js     catálogo de estilos de QR (17)
+./js/header-styles.js catálogo de cabeçalhos/títulos (6) e posições do pack
 ./js/catalog-builder.js  50 variações nomeadas por nicho (paramétrico/seed)
 ./js/catalog-seeds.js  fallback embutido das sementes do catálogo
 ./data/niches/*.json   sementes por nicho (palavras, cores do pack, glifo)
@@ -97,7 +98,16 @@ desenhos próprios em Canvas.
   Tema/nicho e combinação de cores são escolhas separadas na interface,
   com **Aleatória dentro do nicho** e **Customizada** (cores suas,
   ornamento do tema). O botão **Sortear composição** combina nicho +
-  paleta + painel + modelo de QR de uma vez.
+  paleta + painel + cabeçalho + posições do pack + modelo de QR de uma vez.
+- **6 cabeçalhos/títulos** (independentes do painel e do QR): Clássico
+  Alinhado, Faixa/Banner Superior, Selo/Badge Central, Lateral/Assimétrico,
+  Minimalista Tipográfico e Editorial/Duas Linhas. O ícone do Pix e o texto
+  “PAGUE COM” têm espaçamento medido em Canvas, sem sobreposição.
+- **Posições do pack decorativo:** Nenhum, Só cantos, Só divisória ou
+  Completo. Assim cantoneira, selo, faixas e divisória deixam de ficar
+  amarrados no mesmo modelo; cabeçalhos Minimalista e Editorial escondem
+  enfeites que competiriam com o título. O selo “PIX • 10×15” do painel
+  Poster/Tag fica na margem segura do topo, acima dos ícones da borda.
 - **12 painéis/molduras do cartaz** (independentes do QR): Editorial
   Clássico, Faixa Superior Forte, Borda Dupla Dourada, Cartão Duplo/Dividido,
   Selo Lateral, Moldura Minimalista, Bloco Assinatura, Cantoneira Geométrica,
@@ -147,6 +157,7 @@ Checklist rápido pós-deploy:
 
 - [ ] A pagina abre sem erro de console e a previa aparece em 1181x1772.
 - [ ] Nicho **Trancista** mostra o pack colorido (`assets/niche-packs/trancista/`).
+- [ ] Os 6 cabeçalhos e as 4 posições do pack aparecem nos seletores e no **Sortear composição**.
 - [ ] QR Code gerado e escaneável (abre o Pix do titular no app do banco).
 - [ ] Nenhum código bruto (`000201...`) impresso dentro da arte do cartaz.
 
