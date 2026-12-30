@@ -1055,19 +1055,29 @@
     drawQrPost(ctx, qrModel, theme, cardX, cardY, cardSize);
     if (qrInfo) qrInfo.model = qrModel;
 
-    /* Rodape: chave em destaque, titular e selo discreto do banco (sem cor de marca).
-       Reset explicito de alinhamento/tracking: molduras e cabecalhos usam
-       save/restore e podem deixar o contexto em 'left' — sem isto o texto
-       do rodape comeca em W/2 e vaza para fora da pilula (bug dos prints). */
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; setTracking(ctx, 0);
+    /* Rodape em BLOCO ISOLADO (save/restore): chave em destaque, titular e selo
+       discreto do banco (sem cor de marca). Nada do que cabecalhos, molduras,
+       packs ou ornamentos fizeram com o contexto (textAlign, letterSpacing,
+       transform via translate/scale/rotate) pode vazar para ca: o bloco comeca
+       com a identidade e o estado padrao explicitos e termina restaurando tudo. */
+    ctx.save();
+    if (typeof ctx.setTransform === 'function') ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    try { ctx.letterSpacing = '0px'; } catch (e) { /* navegador sem suporte ignora */ }
+    try { ctx.direction = 'ltr'; } catch (e) { /* navegador sem suporte ignora */ }
+    var canvasW = (ctx.canvas && typeof ctx.canvas.width === 'number' && ctx.canvas.width > 0)
+      ? ctx.canvas.width : W;
+    var posterCx = canvasW / 2;
     var y = cardY + cardSize + 78;
     var footerLabel = state.amountLabel ? ('CHAVE PIX  •  ' + state.amountLabel) : 'CHAVE PIX';
     ctx.fillStyle = theme.sub;
     fitFont(ctx, footerLabel, W - SAFE * 2 - 80, 34, '700', bodyFont);
-    ctx.fillText(footerLabel, W / 2, y);
+    ctx.fillText(footerLabel, posterCx, y);
 
-    /* Chave dentro da pilula: largura medida, fonte reduzida ate caber e
-       pilula limitada a margem segura — o texto nunca escapa nem encosta nas bordas. */
+    /* Chave dentro da pilula: largura medida com measureText, fonte reduzida ate
+       caber, pilula limitada a margem segura e clip() na pilula — o texto nunca
+       escapa para fora da caixa nem encosta nas bordas laterais. */
     var keyText = state.displayKey || '—';
     var keyPadX = 36;
     var maxKeyWidth = W - SAFE * 2 - 32;
@@ -1080,15 +1090,20 @@
     }
     var keyWidth = Math.min(maxKeyWidth, keyTextW + keyPadX * 2);
     var keyHeight = keySize + 44;
-    var keyX = Math.round(W / 2 - keyWidth / 2);
+    var keyX = Math.round(posterCx - keyWidth / 2);
     var keyY = Math.round(y + 34);
-    ctx.fillStyle = theme.pillBg;
+    ctx.save();
     roundRectPath(ctx, keyX, keyY, Math.round(keyWidth), keyHeight, 22);
-    ctx.fill();
+    if (typeof ctx.clip === 'function') ctx.clip();
+    ctx.fillStyle = theme.pillBg;
+    ctx.fillRect(keyX, keyY, Math.round(keyWidth), keyHeight);
     ctx.fillStyle = theme.pillText;
     ctx.font = '800 ' + keySize + 'px ' + bodyFont;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(keyText, W / 2, keyY + keyHeight / 2 + 2);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    try { ctx.letterSpacing = '0px'; } catch (e) { /* navegador sem suporte ignora */ }
+    ctx.fillText(keyText, posterCx, keyY + keyHeight / 2 + 2);
+    ctx.restore();
 
     var infoY = y + 34 + keyHeight + 52;
     ctx.fillStyle = theme.ink;
@@ -1096,7 +1111,7 @@
     var nameText = (state.holderName || '').trim();
     if (nameText) {
       fitFont(ctx, nameText, W - SAFE * 2 - 40, 46, '700', bodyFont);
-      ctx.fillText(nameText, W / 2, infoY);
+      ctx.fillText(nameText, posterCx, infoY);
     }
 
     var bank = (state.bank || '').trim().toUpperCase();
@@ -1109,15 +1124,16 @@
       if (bankY + bankHeight <= H - SAFE - 6) {
         ctx.save();
         ctx.strokeStyle = theme.bankText; ctx.lineWidth = 3; ctx.globalAlpha = 0.85;
-        roundRectPath(ctx, W / 2 - bankWidth / 2, bankY, bankWidth, bankHeight, bankHeight / 2);
+        roundRectPath(ctx, posterCx - bankWidth / 2, bankY, bankWidth, bankHeight, bankHeight / 2);
         ctx.stroke();
         ctx.restore();
         ctx.fillStyle = theme.bankText;
         ctx.font = '700 ' + bankSize + 'px ' + bodyFont;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(bankText, W / 2, bankY + bankHeight / 2 + 1);
+        ctx.fillText(bankText, posterCx, bankY + bankHeight / 2 + 1);
       }
     }
+    ctx.restore(); /* fim do bloco isolado do rodape */
 
     return { width: W, height: H, qr: qrInfo, panelStyle: findPanelStyle(state.panelStyle).id };
   }
