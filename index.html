@@ -4,15 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Cartaz Pix 10x15 cm (300 DPI) para impressão: QR Code real via BRCode ou upload, temas por nicho. 100% no navegador, sem backend.">
+  <meta name="theme-color" content="#080b10">
   <title>Pix Cartaz 10×15 — gerador de cartaz Pix</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#form-title">Ir para os dados do cartaz</a>
+
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <div>
-        <p class="brand">Pix Cartaz <span>10×15</span></p>
-        <p class="brand-sub">Cartaz de pagamento Pix para balcão e mesa — pronto para imprimir.</p>
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M8 6.5 11.5 10 8 13.5 4.5 10 8 6.5Z" fill="currentColor"/>
+            <path d="M24 6.5 27.5 10 24 13.5 20.5 10 24 6.5Z" fill="currentColor"/>
+            <path d="M8 18.5 11.5 22 8 25.5 4.5 22 8 18.5Z" fill="currentColor"/>
+            <path d="M24 18.5 27.5 22 24 25.5 20.5 22 24 18.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <p class="brand">Pix Cartaz <span>10×15</span></p>
+          <p class="brand-sub">Cartaz de pagamento Pix para balcão e mesa — pronto para imprimir.</p>
+        </div>
       </div>
       <p class="badge">10 cm × 15 cm · 300 DPI · PNG 1181×1772</p>
     </div>
@@ -20,205 +33,281 @@
 
   <main class="wrap layout">
     <section class="panel form-panel" aria-labelledby="form-title">
-      <h1 id="form-title">Dados do cartaz</h1>
+      <header class="panel-head">
+        <p class="eyebrow">Configuração do cartaz</p>
+        <h1 id="form-title">Dados do cartaz</h1>
+        <p class="panel-lead">Preencha os dados do Pix e monte o visual. A pré-visualização acompanha cada mudança.</p>
+      </header>
 
       <form id="pix-form" novalidate>
-        <fieldset>
-          <legend>1 · Chave Pix (modo BRCode)</legend>
-
-          <div class="field">
-            <label for="key-type">Tipo de chave</label>
-            <select id="key-type" name="key-type">
-              <option value="cpf" selected>CPF</option>
-              <option value="cnpj">CNPJ</option>
-              <option value="telefone">Telefone</option>
-              <option value="email">E-mail</option>
-              <option value="aleatoria">Aleatória</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="key-value">Valor da chave <span aria-hidden="true">*</span></label>
-            <input id="key-value" name="key-value" type="text" inputmode="text" autocomplete="off"
-                   placeholder="Ex.: CPF, telefone com DDD, e-mail ou UUID"
-                   aria-describedby="key-error">
-            <p class="error" id="key-error" role="alert" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="holder-name">Nome completo do titular / nome da loja <span aria-hidden="true">*</span></label>
-            <input id="holder-name" name="holder-name" type="text" autocomplete="organization"
-                   placeholder="Como aparece no banco e no cartaz" maxlength="60"
-                   aria-describedby="name-error">
-            <p class="error" id="name-error" role="alert" hidden></p>
-          </div>
-
-          <div class="field">
-            <label for="bank">Banco / instituição financeira <span aria-hidden="true">*</span></label>
-            <input id="bank" name="bank" type="text" autocomplete="off" list="bank-list"
-                   placeholder="Ex.: Nubank, Caixa, Banco do Brasil…" maxlength="40"
-                   aria-describedby="bank-error">
-            <datalist id="bank-list">
-              <option value="Nubank"></option>
-              <option value="Banco do Brasil"></option>
-              <option value="Caixa Econômica Federal"></option>
-              <option value="Itaú"></option>
-              <option value="Bradesco"></option>
-              <option value="Santander"></option>
-              <option value="Banco Inter"></option>
-              <option value="Mercado Pago"></option>
-              <option value="PicPay"></option>
-              <option value="Sicoob"></option>
-              <option value="Sicredi"></option>
-              <option value="PagBank"></option>
-              <option value="Outro"></option>
-            </datalist>
-            <p class="error" id="bank-error" role="alert" hidden></p>
-            <p class="hint">Exibido como selo discreto no cartaz, sem usar a cor da marca do banco.</p>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>2 · Visual do cartaz</legend>
-
-          <div class="field">
-            <label for="niche">Tema / nicho</label>
-            <select id="niche" name="niche"></select>
-          </div>
-
-          <div class="field">
-            <label for="variant">Combinação de cores</label>
-            <select id="variant" name="variant"></select>
-            <div class="variant-tools">
-              <p class="hint" id="variant-note" aria-live="polite"></p>
-              <button type="button" class="btn btn-ghost btn-small" id="variant-shuffle">↻ Sortear composição</button>
+        <section class="form-section" aria-labelledby="sec-dados">
+          <div class="section-head">
+            <span class="section-index" aria-hidden="true">01</span>
+            <div>
+              <h2 id="sec-dados">Dados do Pix &amp; QR</h2>
+              <p>Chave, recebedor e forma de leitura do QR Code.</p>
             </div>
           </div>
 
-          <div class="field custom-colors" id="custom-colors" hidden>
-            <p class="custom-title">Suas cores (valem para este tema)</p>
-            <div class="custom-grid">
-              <label>Fundo inicial <input type="color" id="custom-bg" value="#FBF1DF"></label>
-              <label>Fundo final (degradê) <input type="color" id="custom-bg2" value="#F3DFC2"></label>
-              <label>Destaque (PIX e molduras) <input type="color" id="custom-accent" value="#B57E28"></label>
-              <label>Texto principal <input type="color" id="custom-ink" value="#2A1806"></label>
-              <label>Fundo da chave <input type="color" id="custom-pill" value="#2A1806"></label>
-            </div>
-            <p class="hint">Ornamento e tipografia continuam os do tema/nicho. O selo do banco segue discreto.</p>
-          </div>
-
-          <div class="field">
-            <label for="qr-model">Modelo do QR Code</label>
-            <select id="qr-model" name="qr-model"></select>
-            <p class="hint">Todos preservam a quiet zone branca e o alto contraste do QR.</p>
-          </div>
-
-          <div class="field">
-            <label for="panel-style">Painel / moldura do cartaz</label>
-            <select id="panel-style" name="panel-style"></select>
-            <p class="hint">Borda ou faixa estrutural do cartaz inteiro — combina com qualquer modelo de QR.</p>
-          </div>
-
-          <div class="field">
-            <label for="header-style">Cabeçalho / Título</label>
-            <select id="header-style" name="header-style"></select>
-            <p class="hint">Seis estilos de topo. O ícone do Pix e o texto nunca se sobrepõem; cada estilo tem composição própria.</p>
-          </div>
-
-          <div class="field">
-            <label class="check-card">
-              <input type="checkbox" id="pack-enabled" checked>
-              <span><strong>Usar pack decorativo do nicho</strong><small>PNGs coloridos locais em ./assets/niche-packs/ (manifest.json). Desmarque para usar só o desenho em Canvas.</small></span>
-            </label>
-          </div>
-
-          <div class="field">
-            <label for="pack-mode">Enfeites do pack / posições</label>
-            <select id="pack-mode" name="pack-mode"></select>
-            <p class="hint">Nenhum, só cantos, só divisória ou completo. Cabeçalhos Minimalista e Editorial escondem enfeites que competiriam com o título.</p>
-          </div>
-
-          <div class="field">
-            <label for="catalog-search">Catálogo de variações <small>(50 por nicho)</small></label>
-            <input id="catalog-search" type="search" autocomplete="off"
-                   placeholder="Buscar por nome, paleta, painel ou QR…">
-            <p class="hint" id="catalog-count" aria-live="polite"></p>
-            <div class="catalog-list" id="catalog-list"></div>
-            <p class="hint">Clique numa variação para aplicar a paleta + painel + QR dela.</p>
-          </div>
-
-          <div class="field-row">
+          <div class="section-body">
             <div class="field">
-              <label for="city">Cidade do recebedor</label>
-              <input id="city" name="city" type="text" autocomplete="off" value="TEODORO SAMPAIO" maxlength="30">
-              <p class="hint">Usada no Pix (maiúsculas, sem acento). Padrão: Teodoro Sampaio.</p>
+              <label for="key-type">Tipo de chave</label>
+              <select id="key-type" name="key-type">
+                <option value="cpf" selected>CPF</option>
+                <option value="cnpj">CNPJ</option>
+                <option value="telefone">Telefone</option>
+                <option value="email">E-mail</option>
+                <option value="aleatoria">Aleatória</option>
+              </select>
             </div>
+
             <div class="field">
-              <label for="amount">Valor fixo (opcional)</label>
-              <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Vazio = Pix aberto">
+              <label for="key-value">Valor da chave <span class="required" aria-hidden="true">*</span></label>
+              <input id="key-value" name="key-value" type="text" inputmode="text" autocomplete="off"
+                     placeholder="Ex.: CPF, telefone com DDD, e-mail ou UUID"
+                     aria-describedby="key-error">
+              <p class="error" id="key-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="holder-name">Nome completo do titular / nome da loja <span class="required" aria-hidden="true">*</span></label>
+              <input id="holder-name" name="holder-name" type="text" autocomplete="organization"
+                     placeholder="Como aparece no banco e no cartaz" maxlength="60"
+                     aria-describedby="name-error">
+              <p class="error" id="name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="bank">Banco / instituição financeira <span class="required" aria-hidden="true">*</span></label>
+              <input id="bank" name="bank" type="text" autocomplete="off" list="bank-list"
+                     placeholder="Ex.: Nubank, Caixa, Banco do Brasil…" maxlength="40"
+                     aria-describedby="bank-error">
+              <datalist id="bank-list">
+                <option value="Nubank"></option>
+                <option value="Banco do Brasil"></option>
+                <option value="Caixa Econômica Federal"></option>
+                <option value="Itaú"></option>
+                <option value="Bradesco"></option>
+                <option value="Santander"></option>
+                <option value="Banco Inter"></option>
+                <option value="Mercado Pago"></option>
+                <option value="PicPay"></option>
+                <option value="Sicoob"></option>
+                <option value="Sicredi"></option>
+                <option value="PagBank"></option>
+                <option value="Outro"></option>
+              </datalist>
+              <p class="error" id="bank-error" role="alert" hidden></p>
+              <p class="hint">Exibido como selo discreto no cartaz, sem usar a cor da marca do banco.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="city">Cidade do recebedor</label>
+                <input id="city" name="city" type="text" autocomplete="off" value="TEODORO SAMPAIO" maxlength="30">
+                <p class="hint">Usada no Pix (maiúsculas, sem acento). Padrão: Teodoro Sampaio.</p>
+              </div>
+              <div class="field">
+                <label for="amount">Valor fixo (opcional)</label>
+                <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Vazio = Pix aberto" aria-describedby="amount-error">
+              </div>
+            </div>
+            <p class="error" id="amount-error" role="alert" hidden></p>
+
+            <div class="subhead">
+              <span class="subhead-line" aria-hidden="true"></span>
+              <span>Origem do QR Code</span>
+            </div>
+
+            <div class="radio-row" role="radiogroup" aria-label="Modo do QR Code">
+              <label class="radio-card">
+                <input type="radio" name="qr-mode" value="emv" checked>
+                <span><strong>Gerar pelo BRCode</strong><small>QR real a partir da chave acima</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="qr-mode" value="upload">
+                <span><strong>Enviar imagem do QR</strong><small>PNG puro, encaixado com margem branca</small></span>
+              </label>
+            </div>
+
+            <div class="field" id="upload-field" hidden>
+              <label for="qr-upload">Imagem do QR Code (PNG)</label>
+              <input id="qr-upload" name="qr-upload" type="file" accept="image/png,image/jpeg,image/webp">
+              <div class="upload-preview" id="upload-preview" hidden>
+                <img id="upload-thumb" alt="">
+                <button type="button" class="btn btn-ghost btn-small" id="upload-remove">Remover imagem</button>
+              </div>
+              <p class="hint">A imagem é centralizada sobre fundo branco com quiet zone no cartaz. Não há payload neste modo.</p>
             </div>
           </div>
-          <p class="error" id="amount-error" role="alert" hidden></p>
-        </fieldset>
+        </section>
 
-        <fieldset>
-          <legend>3 · QR Code</legend>
-          <div class="radio-row" role="radiogroup" aria-label="Modo do QR Code">
-            <label class="radio-card">
-              <input type="radio" name="qr-mode" value="emv" checked>
-              <span><strong>Gerar pelo BRCode</strong><small>QR real a partir da chave acima</small></span>
-            </label>
-            <label class="radio-card">
-              <input type="radio" name="qr-mode" value="upload">
-              <span><strong>Enviar imagem do QR</strong><small>PNG puro, encaixado com margem branca</small></span>
-            </label>
-          </div>
-
-          <div class="field" id="upload-field" hidden>
-            <label for="qr-upload">Imagem do QR Code (PNG)</label>
-            <input id="qr-upload" name="qr-upload" type="file" accept="image/png,image/jpeg,image/webp">
-            <div class="upload-preview" id="upload-preview" hidden>
-              <img id="upload-thumb" alt="">
-              <button type="button" class="btn btn-ghost" id="upload-remove">Remover imagem</button>
+        <section class="form-section" aria-labelledby="sec-estilo">
+          <div class="section-head">
+            <span class="section-index" aria-hidden="true">02</span>
+            <div>
+              <h2 id="sec-estilo">Nicho / Variação / Cabeçalho / Pack</h2>
+              <p>Escolha o tema, a combinação de cores e os enfeites do cartaz.</p>
             </div>
-            <p class="hint">A imagem é centralizada sobre fundo branco com quiet zone no cartaz. Não há payload neste modo.</p>
           </div>
-        </fieldset>
 
-        <div class="field" id="payload-field">
-          <label for="payload">Pix Copia e Cola <small>(fora da imagem — não aparece no cartaz)</small></label>
-          <textarea id="payload" rows="3" readonly spellcheck="false"
-                    placeholder="Preencha nome, banco e uma chave válida para gerar o código."></textarea>
-          <div class="actions">
-            <button type="button" class="btn btn-primary" id="copy-payload" disabled>Copiar Pix Copia e Cola</button>
-            <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          <div class="section-body">
+            <div class="field">
+              <label for="niche">Tema / nicho</label>
+              <select id="niche" name="niche"></select>
+            </div>
+
+            <div class="field">
+              <label for="variant">Combinação de cores</label>
+              <select id="variant" name="variant"></select>
+              <div class="variant-tools">
+                <p class="hint" id="variant-note" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="header-style">Cabeçalho / Título</label>
+              <select id="header-style" name="header-style"></select>
+              <p class="hint">Seis estilos de topo. O ícone do Pix e o texto nunca se sobrepõem; cada estilo tem composição própria.</p>
+            </div>
+
+            <div class="field">
+              <label class="check-card">
+                <input type="checkbox" id="pack-enabled" checked>
+                <span><strong>Usar pack decorativo do nicho</strong><small>PNGs coloridos locais em ./assets/niche-packs/ (manifest.json). Desmarque para usar só o desenho em Canvas.</small></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="pack-mode">Enfeites do pack / posições</label>
+              <select id="pack-mode" name="pack-mode"></select>
+              <p class="hint">Nenhum, só cantos, só divisória ou completo. Cabeçalhos Minimalista e Editorial escondem enfeites que competiriam com o título.</p>
+            </div>
+
+            <div class="field catalog-field">
+              <div class="label-row">
+                <label for="catalog-search">Catálogo de variações <small>(50 por nicho)</small></label>
+                <span class="count-pill" id="catalog-count" aria-live="polite"></span>
+              </div>
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input id="catalog-search" type="search" autocomplete="off"
+                       placeholder="Buscar por nome, paleta, painel ou QR…">
+              </div>
+              <div class="catalog-list" id="catalog-list"></div>
+              <p class="hint">Clique numa variação para aplicar a paleta + painel + QR dela.</p>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <p class="privacy">Privacidade: os dados ficam apenas na memória desta aba, durante a sessão. Nada é salvo no navegador por padrão.</p>
-        <button type="button" class="btn btn-ghost" id="clear-all">Limpar tudo desta sessão</button>
+        <section class="form-section" aria-labelledby="sec-cores">
+          <div class="section-head">
+            <span class="section-index" aria-hidden="true">03</span>
+            <div>
+              <h2 id="sec-cores">Cores &amp; Moldura</h2>
+              <p>Ajuste fino de paleta, painel e apresentação do QR.</p>
+            </div>
+          </div>
+
+          <div class="section-body">
+            <div class="field custom-colors" id="custom-colors" hidden>
+              <p class="custom-title">Suas cores (valem para este tema)</p>
+              <div class="custom-grid">
+                <label>Fundo inicial <input type="color" id="custom-bg" value="#FBF1DF"></label>
+                <label>Fundo final (degradê) <input type="color" id="custom-bg2" value="#F3DFC2"></label>
+                <label>Destaque (PIX e molduras) <input type="color" id="custom-accent" value="#B57E28"></label>
+                <label>Texto principal <input type="color" id="custom-ink" value="#2A1806"></label>
+                <label>Fundo da chave <input type="color" id="custom-pill" value="#2A1806"></label>
+              </div>
+              <p class="hint">Ornamento e tipografia continuam os do tema/nicho. O selo do banco segue discreto.</p>
+            </div>
+
+            <div class="field">
+              <label for="panel-style">Painel / moldura do cartaz</label>
+              <select id="panel-style" name="panel-style"></select>
+              <p class="hint">Borda ou faixa estrutural do cartaz inteiro — combina com qualquer modelo de QR.</p>
+            </div>
+
+            <div class="field">
+              <label for="qr-model">Modelo do QR Code</label>
+              <select id="qr-model" name="qr-model"></select>
+              <p class="hint">Todos preservam a quiet zone branca e o alto contraste do QR.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="sec-export">
+          <div class="section-head">
+            <span class="section-index" aria-hidden="true">04</span>
+            <div>
+              <h2 id="sec-export">Exportação</h2>
+              <p>Código Pix fora da arte, privacidade e limpeza da sessão.</p>
+            </div>
+          </div>
+
+          <div class="section-body">
+            <div class="field" id="payload-field">
+              <label for="payload">Pix Copia e Cola <small>(fora da imagem — não aparece no cartaz)</small></label>
+              <textarea id="payload" rows="3" readonly spellcheck="false"
+                        placeholder="Preencha nome, banco e uma chave válida para gerar o código."></textarea>
+              <div class="actions">
+                <button type="button" class="btn btn-primary" id="copy-payload" disabled>Copiar Pix Copia e Cola</button>
+                <span class="copy-status" id="copy-status" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <p class="privacy">Privacidade: os dados ficam apenas na memória desta aba, durante a sessão. Nada é salvo no navegador por padrão.</p>
+            <button type="button" class="btn btn-ghost" id="clear-all">Limpar tudo desta sessão</button>
+          </div>
+        </section>
       </form>
     </section>
 
     <section class="panel preview-panel" aria-labelledby="preview-title">
       <div class="preview-head">
-        <h2 id="preview-title">Pré-visualização</h2>
-        <p>10 × 15 cm · margem de segurança de ~5 mm</p>
+        <div>
+          <p class="preview-kicker">visualização · 10 × 15 cm</p>
+          <h2 id="preview-title">Pré-visualização</h2>
+          <p class="preview-sub">Margem de segurança de ~5 mm</p>
+        </div>
+        <span class="preview-chip">300 DPI</span>
       </div>
       <figure class="poster-frame">
         <canvas id="poster" width="1181" height="1772" aria-label="Pré-visualização do cartaz Pix 10 por 15 cm"></canvas>
       </figure>
-      <p class="status" id="form-status" aria-live="polite">Preencha os dados para gerar o QR Code.</p>
-      <button type="button" class="btn btn-download" id="download-png" disabled>
-        Baixar PNG 1181×1772 (10×15 cm)
-      </button>
-      <p class="hint center">Imprima em 10×15 cm a 300 DPI, ou revele em papel fotográfico.</p>
+      <div class="preview-foot">
+        <p class="status" id="form-status" aria-live="polite">Preencha os dados para gerar o QR Code.</p>
+        <p class="hint center">Imprima em 10×15 cm a 300 DPI, ou revele em papel fotográfico.</p>
+      </div>
     </section>
   </main>
 
   <footer class="wrap footer">
     <p>Projeto estático, sem backend — funciona abrindo o arquivo localmente ou publicado no GitHub Pages. Arquivos do projeto em <code>./</code>, biblioteca de QR em <code>./vendor/</code>.</p>
   </footer>
+
+  <div class="action-dock" role="region" aria-label="Ações de exportação e sorteio">
+    <div class="action-dock-inner">
+      <div class="dock-copy">
+        <span class="dock-label">Ações rápidas</span>
+        <span class="dock-meta">Prévia 1181 × 1772 px · 10 × 15 cm</span>
+      </div>
+      <div class="dock-actions">
+        <button type="button" class="btn btn-ghost dock-shuffle" id="variant-shuffle" aria-label="Sortear composição">
+          <span aria-hidden="true">↻</span>
+          <span class="dock-label-long">Sortear composição</span>
+          <span class="dock-label-short" aria-hidden="true">Sortear</span>
+        </button>
+        <button type="button" class="btn btn-download" id="download-png" disabled aria-label="Baixar PNG 1181×1772 (10×15 cm)">
+          <span class="dock-label-long">Baixar PNG 1181×1772 (10×15 cm)</span>
+          <span class="dock-label-short" aria-hidden="true">Baixar PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <noscript><p class="wrap noscript">Ative o JavaScript para gerar o cartaz. Nenhum dado sai do seu navegador.</p></noscript>
 
